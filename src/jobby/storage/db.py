@@ -1,5 +1,9 @@
 import sqlite3
+
+from jupyter_builder.jupyterlab_semver import satisfies
+import json
 from jobby.config import settings
+from jobby.models import StoredRequirement
 from jobby.sources.arbeitsagentur import search
 from jobby.generation.prompting import Requirement, RequirementList
 
@@ -86,8 +90,41 @@ def save_requirements(job_id, requirements):
     conn.commit()
     conn.close()
 
-def get_requirements(job_id):
+def get_requirements(job_id) -> list[StoredRequirement]:
     conn = _connect()
+    rows = conn.execute(
+        """SELECT id, text, category, importance, satisfied, llm_reason, evidence_chunks
+           FROM requirements
+           WHERE job_id = ?
+           ORDER BY id""",
+        (job_id,),
+    ).fetchall()
+    conn.close()
+
+    stored_requirements = []
+    for row in rows:
+        req_id, text, category, importance, satisfied, llm_reason, evidence_json = row
+
+        if satisfied is None:
+            satisfied_bool = None
+        else:
+            satisfied_bool = satisfied == 1
+
+        evidence_chunks = json.loads(evidence_json) if evidence_json else []
+
+        stored_requirements.append(
+            StoredRequirement(
+                id=req_id,
+                job_id=job_id,
+                text=text,
+                category=category,
+                importance=importance,
+                satisfied=satisfied_bool,
+                llm_reason=llm_reason,
+                evidence_chunks=evidence_chunks,
+            )
+        )
+    return stored_requirements
 
 def exist_requirements(job_id):
     conn = _connect()
