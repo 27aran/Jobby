@@ -1,17 +1,45 @@
 import sqlite3
 from jobby.config import settings
 from jobby.sources.arbeitsagentur import search
+from jobby.generation.prompting import Requirement, RequirementList
 
 def _connect():
     settings.db_path.parent.mkdir(parents=True, exist_ok=True)  # data/ anlegen, falls er fehlt
     conn = sqlite3.connect(settings.db_path)
+    conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
 
 def init_db():
     conn = _connect()
 
-    conn.execute("CREATE TABLE IF NOT EXISTS Jobs (id TEXT PRIMARY KEY, titel TEXT, unternehmen TEXT, ort TEXT, plz TEXT, datum TEXT, beschreibung TEXT, url TEXT, home_office INTEGER, status TEXT NOT NULL DEFAULT 'new', gefunden_am TEXT DEFAULT CURRENT_DATE )")
+    conn.execute(
+        """CREATE TABLE IF NOT EXISTS Jobs 
+        (id TEXT PRIMARY KEY, 
+        titel TEXT, 
+        unternehmen TEXT, 
+        ort TEXT, 
+        plz TEXT, 
+        datum TEXT, 
+        beschreibung TEXT, 
+        url TEXT, 
+        home_office INTEGER, 
+        status TEXT NOT NULL DEFAULT 'new', 
+        gefunden_am TEXT DEFAULT CURRENT_DATE)"""
+    )
+
+    conn.execute(
+        """CREATE TABLE IF NOT EXISTS requirements 
+        (id INTEGER PRIMARY KEY, 
+        job_id TEXT, 
+        text TEXT NOT NULL, 
+        category TEXT NOT NULL CHECK(category IN ('technical', 'experience', 'education', 'language', 'soft_skill')), 
+        importance TEXT NOT NULL CHECK(importance IN ('must', 'nice_to_have')), 
+        satisfied INTEGER,
+        llm_reason TEXT,
+        evidence_chunks TEXT,
+        FOREIGN KEY(job_id) REFERENCES Jobs(id))"""
+    )
 
     conn.commit()
     conn.close()
@@ -41,10 +69,30 @@ def job_exists(ref_nr) -> bool:
     conn.close()
     return job_id is not None
 
-if __name__ == "__main__":
-    init_db()
-    jobs = search("Python", "Stuttgart", published_since= 0, size=5)
-    for job in jobs:
-        save_job(job)
-    print(job_exists(jobs[0].ref_nr))  # True
-    print(job_exists("gibts-nicht"))  # False
+def save_requirements(job_id, requirements):
+    conn = _connect()
+    requirements_list =[]
+
+    for requirement in requirements:
+        requirements_list.append((job_id, requirement.text, requirement.category, requirement.importance))
+
+    conn.executemany("""
+    INSERT INTO requirements(
+    job_id,
+    text,
+    category,
+    importance
+    ) Values (?, ?, ?, ?)""", requirements_list)
+    conn.commit()
+    conn.close()
+
+def get_requirements(job_id):
+    conn = _connect()
+
+def exist_requirements(job_id):
+    conn = _connect()
+
+    requirements_id = conn.execute("SELECT id FROM requirements WHERE job_id = ? LIMIT 1", (job_id,)).fetchone()
+
+    conn.close()
+    return requirements_id is not None

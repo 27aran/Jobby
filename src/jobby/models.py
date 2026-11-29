@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from typing import Optional
 
@@ -34,3 +34,14 @@ class ProfileMatch:
     text: str
     source: str
     page: int | None = None
+
+@dataclass
+class StoredRequirement:
+    id: int
+    job_id: str
+    text: str
+    category: str
+    importance: str
+    satisfied: bool | None = None
+    llm_reason: str | None = None
+    evidence_chunks: list[str] = field(default_factory=list)

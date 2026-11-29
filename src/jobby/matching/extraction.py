@@ -2,7 +2,6 @@ from jobby.generation.prompting import Requirement, RequirementList, build_extra
 from ollama import chat
 from jobby.config import settings
 
-
 def extract_requirements(description: str) -> list[Requirement]:
     response = chat(
         model=settings.llm_model,
