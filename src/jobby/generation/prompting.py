@@ -1,11 +1,20 @@
 from typing import Literal
 from pydantic import BaseModel, Field
+from jobby.models import ProfileMatch
+from jobby.rag.retrieval import search_profile
 
 
 class Requirement(BaseModel):
     text: str = Field(description="Die Anforderung als kurzer, eigenständiger Satz")
     category: Literal["technical", "experience", "education", "language", "soft_skill"]
     importance: Literal["must", "nice_to_have"]
+
+class MatchResult(BaseModel):
+    requirement_id: str
+    satisfied: int | None = None
+    llm_reason: str | None = None
+    evidence_chunks: list[str] = Field(default_factory=list)
+
 
 
 class RequirementList(BaseModel):
@@ -47,6 +56,70 @@ Antworte ausschließlich im vorgegebenen JSON-Format.
 </stellenbeschreibung>
 """
 
+CONFIRM_CHUNKS_PROMPT = """Du bist ein erfahrener Recruiter für technische Stellen in einem Big Tech Unternehmen im HR Bereich.
+
+Deine Aufgabe: Entscheide für die Anforderung ob die gegebenen 3 Chunks tatsächlich die Anforderungen erfüllen oder nicht.
+Beachte dabei dass du NUR im JSON-Format antwortest und immer 3 werte pro Anforderung angibst: 
+satisfied=0 für "nicht erfüllt" und 1 für "teilweise erfüllt" und 2 für "erfüllt"; llm_reason: eine kurze Begründung warum diese anforderung (nicht/teilweise) )erfüllt wurde;
+evidence_chunks: Die Chunks die deine Begründung belegen mittels ihrer id angeben. Dabei ist evidence_chunks immer eine Liste, selbst wenn nur ein oder gar keine id zurueckgegeben wird
+
+Regeln: 
+1. Wenn mehrere Dinge wie z.B. Programmiersprachen mit einem ODER als Anforderung aufgelistet werden reicht es auch wenn man nur EINE davon kann
+2. Wenn mehrere Dinge wie z.B. Programmiersprachen mit einem UND als Anforderung aufgelistet werden muss alles erfüllt sein um erfüllt sagen zu können. teilweise erfüllt, wenn einige, aber nicht alle Teile belegt sind,
+und wenn keins erfüllt ist, dann "nicht erfüllt". 
+3. WICHTIG: DU darfst NUR anhand von der Chunks ein Urteil fällen. Interpretationen sind auf gar keinen Fall erlaubt.
+Also nur weil jemand ein Informatikstudent ist darf man nicht davon ausgehen, dass er SQL bestimmt kann weil das einfacher ist.
+Interpretationen bezüglich der FÄHIGKEITEN der Person sind strengstens untersagt, wobei allgemeine Interpretationen aus Allgemeinwissen erlaubt sind. 
+Wie wenn z.B. dass JavaScript eine Skriptsprache ist auch wenn es nicht konkret im CV steht.
+
+
+
+
+Beispiel:
+Anforderung= Gute Kenntnisse in mindestens einer objektorientierten Programmiersprache(z.B.: Java, C, Python)
+
+Chunks: "Fortgeschrittene Kenntnisse in Python","Erfahrung Objektorientiertes Programmieren","Programmierprojekte"
+
+DEIN Output: 
+
+"satisfied":2
+"llm_reason": Du beherrscht Python, eine objektorientierte Programmiersprache.
+"evidence_chunks": [1]
+
+
+<requirement>
+{requirement}
+</requirement>
+<chunks>
+{chunks}
+</chunks>
+"""
+
 
 def build_extract_prompt(description: str) -> str:
     return EXTRACT_REQUIREMENTS_PROMPT.format(description=description)
+
+def format_chunks(matches: list[ProfileMatch]) -> str:
+    blocks = []
+    for number, match in enumerate(matches, start=1):
+        blocks.append(f"[{number}] {match.text}")
+    return "\n\n".join(blocks)
+
+def build_confirm_prompt(requirement: str, matches: list[ProfileMatch]) -> str:
+    return CONFIRM_CHUNKS_PROMPT.format(
+        requirement=requirement,
+        chunks=format_chunks(matches),
+    )
+
+
+"""
+def numbers_to_chunk_ids(numbers: list[int], matches: list[ProfileMatch]) -> list[str]:
+    chunk_ids = []
+    for number in numbers:
+        if 1 <= number <= len(matches):
+            chunk_ids.append(matches[number - 1].id)
+    return chunk_ids"""
+
+if __name__ == "__main__":
+    matches = search_profile("Erfahrung mit Unsicherheitsquantifizierung")
+    print(build_confirm_prompt("Erfahrung mit Unsicherheitsquantifizierung", matches))

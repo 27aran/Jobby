@@ -1,9 +1,10 @@
+import datetime
 import sqlite3
 
 from jupyter_builder.jupyterlab_semver import satisfies
 import json
 from jobby.config import settings
-from jobby.models import StoredRequirement
+from jobby.models import StoredRequirement, Job
 from jobby.sources.arbeitsagentur import search
 from jobby.generation.prompting import Requirement, RequirementList
 
@@ -39,7 +40,7 @@ def init_db():
         text TEXT NOT NULL, 
         category TEXT NOT NULL CHECK(category IN ('technical', 'experience', 'education', 'language', 'soft_skill')), 
         importance TEXT NOT NULL CHECK(importance IN ('must', 'nice_to_have')), 
-        satisfied INTEGER,
+        satisfied INTEGER CHECK (satisfied IN (0, 1, 2)),
         llm_reason TEXT,
         evidence_chunks TEXT,
         FOREIGN KEY(job_id) REFERENCES Jobs(id))"""
@@ -105,11 +106,6 @@ def get_requirements(job_id) -> list[StoredRequirement]:
     for row in rows:
         req_id, text, category, importance, satisfied, llm_reason, evidence_json = row
 
-        if satisfied is None:
-            satisfied_bool = None
-        else:
-            satisfied_bool = satisfied == 1
-
         evidence_chunks = json.loads(evidence_json) if evidence_json else []
 
         stored_requirements.append(
@@ -119,7 +115,7 @@ def get_requirements(job_id) -> list[StoredRequirement]:
                 text=text,
                 category=category,
                 importance=importance,
-                satisfied=satisfied_bool,
+                satisfied=satisfied,
                 llm_reason=llm_reason,
                 evidence_chunks=evidence_chunks,
             )
@@ -133,3 +129,44 @@ def exist_requirements(job_id):
 
     conn.close()
     return requirements_id is not None
+
+def get_jobs_by_status(status: str) -> list[Job]:
+    jobs = []
+    conn = _connect()
+    job_rows = conn.execute(
+        """
+        SELECT id, titel, unternehmen, ort, plz, datum, beschreibung, url, home_office 
+        FROM jobs
+        WHERE status = ?
+        ORDER BY id
+        """, (status,),
+    ).fetchall()
+    conn.close()
+
+    for row in job_rows:
+        ref_nr, titel, unternehmen, ort, plz, datum, beschreibung, url, home_office = row
+
+        datum = datetime.datetime.strptime(datum, "%Y-%m-%d").date()
+
+        home_office_bool = home_office == 1
+
+        job = Job(
+            ref_nr=ref_nr,
+            titel=titel,
+            unternehmen=unternehmen,
+            ort=ort,
+            plz=plz,
+            datum=datum,
+            beschreibung=beschreibung,
+            url=url,
+            home_office=home_office_bool,
+        )
+
+        jobs.append(job)
+    return jobs
+
+
+if __name__ == "__main__":
+    jobs = get_jobs_by_status("new")
+    print(len(jobs))
+    print(jobs[0])

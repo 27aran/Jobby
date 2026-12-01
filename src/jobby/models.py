@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from datetime import date
-from typing import Optional
+from typing import Optional, Literal
 
 @dataclass
 class Job:
@@ -12,7 +12,7 @@ class Job:
     datum: date
     beschreibung: Optional = None
     url: Optional = None
-    home_office: Optional = None
+    home_office: bool | None = None
 
 @dataclass
 class Document:
@@ -42,6 +42,6 @@ class StoredRequirement:
     text: str
     category: str
     importance: str
-    satisfied: bool | None = None
+    satisfied: int | None = None
     llm_reason: str | None = None
     evidence_chunks: list[str] = field(default_factory=list)
