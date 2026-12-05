@@ -1,3 +1,4 @@
+from datetime import date
 from typing import Literal
 from pydantic import BaseModel, Field
 from jobby.models import ProfileMatch
@@ -10,11 +11,10 @@ class Requirement(BaseModel):
     importance: Literal["must", "nice_to_have"]
 
 class MatchResult(BaseModel):
-    requirement_id: str
-    satisfied: int | None = None
-    llm_reason: str | None = None
+    satisfied: Literal[0, 1, 2]
+    llm_reason: str
     quote: str = Field(description="Wörtliches Zitat aus einem belegenden Abschnitt, leer bei satisfied=0")
-    evidence_chunks: list[int] = Field(default_factory=list)
+    evidence_chunks: list[int]
 
 class RequirementList(BaseModel):
     requirements: list[Requirement]
@@ -72,6 +72,7 @@ Wie wenn z.B. dass JavaScript eine Skriptsprache ist auch wenn es nicht konkret 
 4. quote: Kopiere die Textstelle, die die Anforderung belegt, WÖRTLICH aus einem der Abschnitte. Verändere kein Wort. Bei satisfied=0 bleibt quote leer.
 5. Bei satisfied=0 ist evidence_chunks eine leere Liste.
 6. Wenn satisfied 1 oder 2 ist, MUSS quote eine wörtliche Textstelle enthalten.
+7. Quote muss aus einem der nummerierten Abschnitte stammen, niemals aus der Anforderung.
 
 Beispiel:
 Anforderung= Gute Kenntnisse in mindestens einer objektorientierten Programmiersprache(z.B.: Java, C, Python)
@@ -92,8 +93,10 @@ DEIN Output:
 <chunks>
 {chunks}
 </chunks>
+<date>
+{date}
+</date>
 """
-
 
 def build_extract_prompt(description: str) -> str:
     return EXTRACT_REQUIREMENTS_PROMPT.format(description=description)
@@ -108,6 +111,7 @@ def build_confirm_prompt(requirement: str, matches: list[ProfileMatch]) -> str:
     return CONFIRM_CHUNKS_PROMPT.format(
         requirement=requirement,
         chunks=format_chunks(matches),
+        date=date.today().isoformat()
     )
 
 if __name__ == "__main__":

@@ -2,12 +2,12 @@ from dataclasses import replace
 
 from ollama import chat
 from jobby.config import settings
-from jobby.generation.prompting import build_confirm_prompt, RequirementList, MatchResult
+from jobby.generation.prompting import build_confirm_prompt, MatchResult
 from jobby.matching.extraction import extract_requirements
 from jobby.models import ProfileMatch, StoredRequirement, NOT_SATISFIED, PARTIALLY_SATISFIED, SATISFIED
 from jobby.rag.retrieval import search_profile
-from jobby.generation.llm import generate
-from jobby.storage.db import get_requirements, exist_requirements, get_jobs_by_status, save_requirements
+from jobby.storage.db import get_requirements, exist_requirements, get_jobs_by_status, save_requirements, \
+    update_requirement
 
 
 def numbers_to_chunk_ids(numbers: list[int], matches: list[ProfileMatch]) -> list[str]:
@@ -74,14 +74,26 @@ def quote_is_valid(quote: str, numbers: list[int], matches: list[ProfileMatch]) 
             return True
     return False
 
+
+
+if __name__ == "__main__":
+    job_id = "10001-1004108789-S"
+    for req in get_requirements(job_id):
+        update_requirement(check_requirement(req))
+
+    for req in get_requirements(job_id):
+        print(req.satisfied, req.evidence_chunks, req.text[:40])
+
+"""
 if __name__ == "__main__":
     job_id = "10001-1004108789-S"
     job = next(j for j in get_jobs_by_status("new") if j.ref_nr == job_id)
 
-    if exist_requirements(job_id):
+    if not exist_requirements(job_id):
         reqs = extract_requirements(job.beschreibung)  # dauert ~1 Minute
         print("Extrahiert:", len(reqs))
         save_requirements(job_id, reqs)
 
-        for req in get_requirements(job_id):
-            print(check_requirement(req))
+    for req in get_requirements(job_id):
+        print(check_requirement(req))
+"""

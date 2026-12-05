@@ -14,7 +14,6 @@ def _connect():
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
-
 def init_db():
     conn = _connect()
 
@@ -161,10 +160,14 @@ def get_jobs_by_status(status: str) -> list[Job]:
             url=url,
             home_office=home_office_bool,
         )
-
         jobs.append(job)
     return jobs
 
+def update_requirement(req: StoredRequirement):
+    conn = _connect()
+    conn.execute("UPDATE requirements SET satisfied = ?, llm_reason = ?, evidence_chunks = ? WHERE id = ?", (req.satisfied, req.llm_reason, json.dumps(req.evidence_chunks), req.id))
+    conn.commit()
+    conn.close()
 
 if __name__ == "__main__":
     jobs = get_jobs_by_status("new")
