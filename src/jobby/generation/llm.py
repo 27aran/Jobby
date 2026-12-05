@@ -19,7 +19,8 @@ def _generate_with_ollama(prompt: str) -> str:
     response = chat(
         model=model,
         messages=[{"role": 'user', "content": prompt}],
-        think=False
+        think=False,
+        options = {'temperature': 0},
     )
     return response.message.content
 

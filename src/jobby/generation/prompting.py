@@ -13,13 +13,11 @@ class MatchResult(BaseModel):
     requirement_id: str
     satisfied: int | None = None
     llm_reason: str | None = None
-    evidence_chunks: list[str] = Field(default_factory=list)
-
-
+    quote: str = Field(description="Wörtliches Zitat aus einem belegenden Abschnitt, leer bei satisfied=0")
+    evidence_chunks: list[int] = Field(default_factory=list)
 
 class RequirementList(BaseModel):
     requirements: list[Requirement]
-
 
 EXTRACT_REQUIREMENTS_PROMPT = """Du bist ein erfahrener Recruiter für technische Stellen.
 
@@ -71,9 +69,9 @@ und wenn keins erfüllt ist, dann "nicht erfüllt".
 Also nur weil jemand ein Informatikstudent ist darf man nicht davon ausgehen, dass er SQL bestimmt kann weil das einfacher ist.
 Interpretationen bezüglich der FÄHIGKEITEN der Person sind strengstens untersagt, wobei allgemeine Interpretationen aus Allgemeinwissen erlaubt sind. 
 Wie wenn z.B. dass JavaScript eine Skriptsprache ist auch wenn es nicht konkret im CV steht.
-
-
-
+4. quote: Kopiere die Textstelle, die die Anforderung belegt, WÖRTLICH aus einem der Abschnitte. Verändere kein Wort. Bei satisfied=0 bleibt quote leer.
+5. Bei satisfied=0 ist evidence_chunks eine leere Liste.
+6. Wenn satisfied 1 oder 2 ist, MUSS quote eine wörtliche Textstelle enthalten.
 
 Beispiel:
 Anforderung= Gute Kenntnisse in mindestens einer objektorientierten Programmiersprache(z.B.: Java, C, Python)
@@ -85,6 +83,7 @@ DEIN Output:
 "satisfied":2
 "llm_reason": Du beherrscht Python, eine objektorientierte Programmiersprache.
 "evidence_chunks": [1]
+"quote": Fortgeschrittene Kenntnisse in Python
 
 
 <requirement>
@@ -110,15 +109,6 @@ def build_confirm_prompt(requirement: str, matches: list[ProfileMatch]) -> str:
         requirement=requirement,
         chunks=format_chunks(matches),
     )
-
-
-"""
-def numbers_to_chunk_ids(numbers: list[int], matches: list[ProfileMatch]) -> list[str]:
-    chunk_ids = []
-    for number in numbers:
-        if 1 <= number <= len(matches):
-            chunk_ids.append(matches[number - 1].id)
-    return chunk_ids"""
 
 if __name__ == "__main__":
     matches = search_profile("Erfahrung mit Unsicherheitsquantifizierung")

@@ -2,7 +2,7 @@ from jobby.rag.embed import embed_texts
 from jobby.rag.store import get_client, COLLECTION_NAME
 from jobby.models import ProfileMatch
 
-def search_profile(query: str, limit: int = 3):
+def search_profile(query: str, limit: int = 3) -> list[ProfileMatch]:
     client = get_client()
     if query:
         query_list = [query]

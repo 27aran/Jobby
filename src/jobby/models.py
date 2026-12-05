@@ -2,6 +2,10 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Optional, Literal
 
+NOT_SATISFIED = 0
+PARTIALLY_SATISFIED = 1
+SATISFIED = 2
+
 @dataclass
 class Job:
     ref_nr : str
