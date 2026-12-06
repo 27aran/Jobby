@@ -74,17 +74,6 @@ def quote_is_valid(quote: str, numbers: list[int], matches: list[ProfileMatch]) 
             return True
     return False
 
-
-
-if __name__ == "__main__":
-    job_id = "10001-1004108789-S"
-    for req in get_requirements(job_id):
-        update_requirement(check_requirement(req))
-
-    for req in get_requirements(job_id):
-        print(req.satisfied, req.evidence_chunks, req.text[:40])
-
-"""
 if __name__ == "__main__":
     job_id = "10001-1004108789-S"
     job = next(j for j in get_jobs_by_status("new") if j.ref_nr == job_id)
@@ -96,4 +85,3 @@ if __name__ == "__main__":
 
     for req in get_requirements(job_id):
         print(check_requirement(req))
-"""

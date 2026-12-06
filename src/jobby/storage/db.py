@@ -29,7 +29,8 @@ def init_db():
         url TEXT, 
         home_office INTEGER, 
         status TEXT NOT NULL DEFAULT 'new', 
-        gefunden_am TEXT DEFAULT CURRENT_DATE)"""
+        gefunden_am TEXT DEFAULT CURRENT_DATE)
+        match_score FLOAT NOT NULL DEFAULT 0.0"""
     )
 
     conn.execute(
@@ -166,6 +167,12 @@ def get_jobs_by_status(status: str) -> list[Job]:
 def update_requirement(req: StoredRequirement):
     conn = _connect()
     conn.execute("UPDATE requirements SET satisfied = ?, llm_reason = ?, evidence_chunks = ? WHERE id = ?", (req.satisfied, req.llm_reason, json.dumps(req.evidence_chunks), req.id))
+    conn.commit()
+    conn.close()
+
+def update_job_status(job_id: str, status: str):
+    conn = _connect()
+    conn.execute("UPDATE jobs SET status = ? WHERE id = ?", (status, job_id))
     conn.commit()
     conn.close()
 
