@@ -167,11 +167,19 @@ def update_requirement(req: StoredRequirement):
     conn.commit()
     conn.close()
 
-def update_job_status(job_id: str, status: str):
+def update_job(job_id: str, status: str, score: float):
     conn = _connect()
-    conn.execute("UPDATE jobs SET status = ? WHERE id = ?", (status, job_id))
+    conn.execute("UPDATE jobs SET status = ?, score = ? WHERE id = ?", (status, job_id, score))
     conn.commit()
     conn.close()
+
+# Sorts jobs descending by score and return jobs
+def get_sorted_jobs():
+    conn = _connect()
+    mini_table = conn.execute("SELECT score, titel, unternehmen, id FROM Jobs WHERE score IS NOT NULL ORDER BY score DESC").fetchall()
+    conn.close()
+    return mini_table
+
 
 if __name__ == "__main__":
     jobs = get_jobs_by_status("new")

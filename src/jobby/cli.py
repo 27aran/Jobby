@@ -11,7 +11,7 @@ from jobby.storage.db import (
     job_exists,
     get_jobs_by_status,
     exist_requirements,
-    save_requirements, get_requirements, update_requirement, update_job_status
+    save_requirements, get_requirements, update_requirement, update_job
 )
 
 
@@ -57,7 +57,7 @@ def match_new_jobs():
 
             #Score computing and updating the job
             score = compute_score(new_reqs)
-            update_job_status(job.ref_nr, "matched")
+            update_job(job.ref_nr, "matched", score)
             print(job.titel, score)
             job_count += 1
         except Exception as e:
