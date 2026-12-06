@@ -38,11 +38,6 @@ def check_requirement(req: StoredRequirement) -> StoredRequirement:
 
         result = MatchResult.model_validate_json(response.message.content)
 
-        print("Anforderung:", req.text)  # ← neu
-        print("Zitat:", repr(result.quote))  # ← neu
-        print("Nummern:", result.evidence_chunks)  # ← neu
-
-
         satisfied = result.satisfied
         llm_reason = result.llm_reason
         numbers = result.evidence_chunks

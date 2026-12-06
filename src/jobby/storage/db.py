@@ -1,12 +1,9 @@
 import datetime
 import sqlite3
 
-from jupyter_builder.jupyterlab_semver import satisfies
 import json
 from jobby.config import settings
 from jobby.models import StoredRequirement, Job
-from jobby.sources.arbeitsagentur import search
-from jobby.generation.prompting import Requirement, RequirementList
 
 def _connect():
     settings.db_path.parent.mkdir(parents=True, exist_ok=True)  # data/ anlegen, falls er fehlt
@@ -29,8 +26,8 @@ def init_db():
         url TEXT, 
         home_office INTEGER, 
         status TEXT NOT NULL DEFAULT 'new', 
-        gefunden_am TEXT DEFAULT CURRENT_DATE)
-        match_score FLOAT NOT NULL DEFAULT 0.0"""
+        gefunden_am TEXT DEFAULT CURRENT_DATE,
+        match_score REAL NOT NULL DEFAULT 0.0)"""
     )
 
     conn.execute(
