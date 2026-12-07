@@ -15,32 +15,34 @@ def init_db():
     conn = _connect()
 
     conn.execute(
-        """CREATE TABLE IF NOT EXISTS Jobs 
-        (id TEXT PRIMARY KEY, 
-        titel TEXT, 
-        unternehmen TEXT, 
-        ort TEXT, 
-        plz TEXT, 
-        datum TEXT, 
-        beschreibung TEXT, 
-        url TEXT, 
-        home_office INTEGER, 
-        status TEXT NOT NULL DEFAULT 'new', 
-        gefunden_am TEXT DEFAULT CURRENT_DATE,
-        match_score REAL NOT NULL DEFAULT 0.0)"""
+        """CREATE TABLE IF NOT EXISTS Jobs (
+            id TEXT PRIMARY KEY,
+            titel TEXT,
+            unternehmen TEXT,
+            ort TEXT,
+            plz TEXT,
+            datum TEXT,
+            beschreibung TEXT,
+            url TEXT,
+            home_office INTEGER,
+            status TEXT NOT NULL DEFAULT 'new',
+            gefunden_am TEXT DEFAULT CURRENT_DATE,
+            match_score REAL
+        )"""
     )
 
     conn.execute(
-        """CREATE TABLE IF NOT EXISTS requirements 
-        (id INTEGER PRIMARY KEY, 
-        job_id TEXT, 
-        text TEXT NOT NULL, 
-        category TEXT NOT NULL CHECK(category IN ('technical', 'experience', 'education', 'language', 'soft_skill')), 
-        importance TEXT NOT NULL CHECK(importance IN ('must', 'nice_to_have')), 
-        satisfied INTEGER CHECK (satisfied IN (0, 1, 2)),
-        llm_reason TEXT,
-        evidence_chunks TEXT,
-        FOREIGN KEY(job_id) REFERENCES Jobs(id))"""
+        """CREATE TABLE IF NOT EXISTS requirements (
+            id INTEGER PRIMARY KEY,
+            job_id TEXT NOT NULL,
+            text TEXT NOT NULL,
+            category TEXT NOT NULL CHECK (category IN ('technical', 'experience', 'education', 'language', 'soft_skill')),
+            importance TEXT NOT NULL CHECK (importance IN ('must', 'nice_to_have')),
+            satisfied INTEGER CHECK (satisfied IN (0, 1, 2)),
+            llm_reason TEXT,
+            evidence_chunks TEXT,
+            FOREIGN KEY (job_id) REFERENCES Jobs(id)
+        )"""
     )
 
     conn.commit()
@@ -59,7 +61,7 @@ def save_job(job):
     else:
         home_office = None
 
-    conn.execute("INSERT OR IGNORE INTO Jobs (id, titel, unternehmen, ort, plz, datum, beschreibung, url, home_office) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", (job.ref_nr, job.titel, job.unternehmen, job.ort, job.plz, datum, job.beschreibung, job.url, home_office))
+    conn.execute("INSERT INTO Jobs (id, titel, unternehmen, ort, plz, datum, beschreibung, url, home_office) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING", (job.ref_nr, job.titel, job.unternehmen, job.ort, job.plz, datum, job.beschreibung, job.url, home_office))
     conn.commit()
     conn.close()
 
@@ -169,17 +171,16 @@ def update_requirement(req: StoredRequirement):
 
 def update_job(job_id: str, status: str, score: float):
     conn = _connect()
-    conn.execute("UPDATE jobs SET status = ?, score = ? WHERE id = ?", (status, job_id, score))
+    conn.execute("UPDATE jobs SET status = ?, match_score = ? WHERE id = ?", (status, job_id, score))
     conn.commit()
     conn.close()
 
 # Sorts jobs descending by score and return jobs
 def get_sorted_jobs():
     conn = _connect()
-    mini_table = conn.execute("SELECT score, titel, unternehmen, id FROM Jobs WHERE score IS NOT NULL ORDER BY score DESC").fetchall()
+    mini_table = conn.execute("SELECT match_score, titel, unternehmen, id FROM Jobs WHERE match_score IS NOT NULL ORDER BY match_score DESC").fetchall()
     conn.close()
     return mini_table
-
 
 if __name__ == "__main__":
     jobs = get_jobs_by_status("new")

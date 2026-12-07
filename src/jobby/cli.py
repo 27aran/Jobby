@@ -1,5 +1,6 @@
 import time
 
+from jobby.config import settings
 from jobby.matching.check import check_requirement
 from jobby.matching.extraction import extract_requirements
 from jobby.matching.score import compute_score
@@ -11,14 +12,14 @@ from jobby.storage.db import (
     job_exists,
     get_jobs_by_status,
     exist_requirements,
-    save_requirements, get_requirements, update_requirement, update_job
+    save_requirements, get_requirements, update_requirement, update_job, _connect
 )
 
 
-def fetch_new_jobs(query, location, umkreis = 25) -> None:
+def fetch_new_jobs(query, location, seit, umkreis = 25) -> None:
     init_db()
     alr_exists_count, saved_count = 0, 0
-    jobs = search(query, location, umkreis = umkreis)
+    jobs = search(query, location, umkreis = umkreis, published_since = seit)
     found_count = len(jobs)
     for job in jobs:
         if not job_exists(job.ref_nr):
@@ -66,6 +67,5 @@ def match_new_jobs():
     print(f"{job_count} Jobs gemacht, {len(jobs) - job_count} Fehler")
 
 if __name__ == "__main__":
-    fetch_new_jobs("AI Engineer", "Stuttgart", 20)
+    #fetch_new_jobs("AI Engineer", "Stuttgart", 30, 25)
     match_new_jobs()
-
