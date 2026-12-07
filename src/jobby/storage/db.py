@@ -171,7 +171,7 @@ def update_requirement(req: StoredRequirement):
 
 def update_job(job_id: str, status: str, score: float):
     conn = _connect()
-    conn.execute("UPDATE jobs SET status = ?, match_score = ? WHERE id = ?", (status, job_id, score))
+    conn.execute("UPDATE jobs SET status = ?, match_score = ? WHERE id = ?", (status, score, job_id))
     conn.commit()
     conn.close()
 
