@@ -46,6 +46,6 @@ class StoredRequirement:
     text: str
     category: str
     importance: str
-    satisfied: int
-    llm_reason: str
+    satisfied: int | None = None
+    llm_reason: str | None = None
     evidence_chunks: list[str] = field(default_factory=list)

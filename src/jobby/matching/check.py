@@ -2,7 +2,8 @@ from dataclasses import replace
 
 from ollama import chat
 from jobby.config import settings
-from jobby.generation.prompting import build_confirm_prompt, MatchResult
+from jobby.generation.prompting import build_confirm_prompt, MatchResult, MatchResultV2, build_confirm_prompt_v2, \
+    PartCheck
 from jobby.matching.extraction import extract_requirements
 from jobby.models import ProfileMatch, StoredRequirement, NOT_SATISFIED, PARTIALLY_SATISFIED, SATISFIED
 from jobby.rag.retrieval import search_profile
@@ -54,6 +55,60 @@ def check_requirement(req: StoredRequirement) -> StoredRequirement:
         return replace(req, satisfied=satisfied, llm_reason=llm_reason, evidence_chunks=chunk_ids)
     else:
         return replace(req, satisfied=NOT_SATISFIED, llm_reason= "Keine passenden Abschnitte im Profil gefunden", evidence_chunks=[])
+
+def _quote_in_chunk(part: PartCheck, matches: list[ProfileMatch]) -> bool:
+    if not part.quote.strip():
+        return False
+    if not 1 <= part.chunk <= len(matches):
+        return False
+    return _normalize(part.quote) in _normalize(matches[part.chunk - 1].text)
+
+def check_requirement_v2(req: StoredRequirement) -> StoredRequirement:
+    if req.category == "soft_skill":
+        return req
+
+    matches = search_profile(req.text, limit=3)
+    if not matches:
+        return replace(req, satisfied=0, llm_reason="Keine passenden Abschnitte im Profil gefunden", evidence_chunks=[])
+
+    response = chat(
+        model=settings.llm_model,
+        messages=[{"role": "user", "content": build_confirm_prompt_v2(req.text, matches)}],
+        format=MatchResultV2.model_json_schema(),
+        think=False,
+        options={"temperature": 0},
+    )
+    result = MatchResultV2.model_validate_json(response.message.content)
+
+    if not result.parts:
+        return replace(req, satisfied=0, llm_reason="Modell hat keine Bestandteile erkannt", evidence_chunks=[])
+
+    verified = 0
+    hallucinated = False
+    chunk_ids = []
+    for part in result.parts:
+        if not part.covered:
+            continue
+        if _quote_in_chunk(part, matches):
+            verified += 1
+            chunk_id = matches[part.chunk - 1].id
+            if chunk_id not in chunk_ids:
+                chunk_ids.append(chunk_id)
+        else:
+            hallucinated = True
+
+    if verified == len(result.parts):
+        satisfied = 2
+    elif verified > 0:
+        satisfied = 1
+    else:
+        satisfied = 0
+
+    reason = result.llm_reason
+    if hallucinated:
+        reason = f"[Beleg nicht verifiziert] {reason}"
+
+    return replace(req, satisfied=satisfied, llm_reason=reason, evidence_chunks=chunk_ids)
 
 #Helperfunction for LLM quoting
 def _normalize(text: str) -> str:

@@ -16,6 +16,35 @@ class MatchResult(BaseModel):
     quote: str = Field(description="Wörtliches Zitat aus einem belegenden Abschnitt, leer bei satisfied=0")
     evidence_chunks: list[int]
 
+class PartCheck(BaseModel):
+    part: str = Field(
+        description=(
+            "Ein einzelner prüfbarer Bestandteil der Anforderung, inklusive Mengen- "
+            "oder Niveauangabe, z. B. 'mehrjährige Berufserfahrung als AI Engineer' "
+            "oder 'Kenntnisse in Cloud-Plattformen'"
+        )
+    )
+    quote: str = Field(
+        description=(
+            "Wörtliches Zitat aus einem der nummerierten Abschnitte, das genau diesen "
+            "Bestandteil belegt. Leerer String, wenn es keinen Beleg gibt."
+        )
+    )
+    chunk: int = Field(
+        description="Nummer des Abschnitts, aus dem das Zitat stammt. 0, wenn es keinen Beleg gibt."
+    )
+    covered: bool = Field(
+        description="True nur, wenn das Zitat genau diesen Bestandteil inklusive Niveau belegt."
+    )
+
+class MatchResultV2(BaseModel):
+    parts: list[PartCheck] = Field(
+        description="Alle Bestandteile der Anforderung, jeder einzeln geprüft."
+    )
+    llm_reason: str = Field(
+        description="Kurze Begründung in höchstens zwei Sätzen."
+    )
+
 class RequirementList(BaseModel):
     requirements: list[Requirement]
 
@@ -97,6 +126,61 @@ DEIN Output:
 {date}
 </date>
 """
+
+CONFIRM_CHUNKS_PROMPT_V2 = """Du bist ein erfahrener, strenger Recruiter für technische Stellen.
+
+Heute ist der {today}. Alle Zeiträume vor diesem Datum liegen in der Vergangenheit.
+
+Deine Aufgabe: Prüfe, ob eine Anforderung aus einer Stellenanzeige durch die nummerierten Abschnitte aus einem Lebenslauf belegt wird.
+Gehe dabei so vor:
+1. Zerlege die Anforderung in ihre einzelnen prüfbaren Bestandteile.
+2. Suche für jeden Bestandteil ein wörtliches Zitat aus den Abschnitten, das genau diesen Bestandteil belegt.
+3. Entscheide für jeden Bestandteil einzeln, ob er belegt ist.
+Gib KEIN Gesamturteil ab.
+
+Felder pro Bestandteil:
+- part: der Bestandteil der Anforderung, inklusive Mengen- oder Niveauangabe
+- quote: wörtliches Zitat aus EINEM Abschnitt, Wort für Wort kopiert; leer, wenn es keinen Beleg gibt
+- chunk: Nummer des Abschnitts, aus dem das Zitat stammt; 0, wenn es keinen Beleg gibt
+- covered: true nur, wenn das Zitat genau diesen Bestandteil belegt
+Zusätzlich: llm_reason, eine kurze Begründung in höchstens zwei Sätzen.
+
+Regeln:
+1. UND: Werden mehrere Dinge mit "und" oder Kommas verbunden, ist jedes davon ein eigener Bestandteil. Beispiel: "Python, SQL und Docker" ergibt drei Bestandteile.
+2. ODER: Werden Dinge mit "oder", "z. B.", "wie" oder "vergleichbar" aufgezählt, ist das EIN Bestandteil, der schon durch eine der Möglichkeiten belegt ist.
+3. Mengen, Zeiten und Niveaus gehören zum Bestandteil und müssen genau so belegt sein:
+   - "mehrjährige Erfahrung" oder "mindestens X Jahre" ist nur belegt, wenn der Zeitraum im Abschnitt mindestens so lang ist. Ein Praktikum von wenigen Monaten reicht nicht.
+   - "sehr gute", "fundierte" oder "fortgeschrittene" Kenntnisse sind nur belegt, wenn ein entsprechendes Niveau im Abschnitt steht.
+   - "abgeschlossenes Studium" ist durch ein laufendes Studium NICHT belegt.
+4. Beurteile nur, was in den Abschnitten steht. Triff keine Annahmen über die Fähigkeiten der Person. Allgemeinwissen über Begriffe ist erlaubt, zum Beispiel, dass Python eine Programmiersprache ist.
+5. Wenn du einen Bestandteil nur mit Wörtern wie "implizit", "vermutlich" oder "typischerweise" begründen kannst, ist er NICHT belegt.
+6. Das Zitat muss aus einem der nummerierten Abschnitte stammen, niemals aus der Anforderung selbst.
+
+Beispiel:
+Anforderung: Mehrjährige Erfahrung mit Python und Kenntnisse in Docker
+Abschnitte:
+[1] Programmiersprachen: Python (fortgeschritten), Java
+[2] Praktikum Software Engineering, 6 Monate: Entwicklung von Python-Tools
+Bestandteile:
+- part: "mehrjährige Erfahrung mit Python" | quote: "Praktikum Software Engineering, 6 Monate" | chunk: 2 | covered: false
+- part: "Kenntnisse in Docker" | quote: "" | chunk: 0 | covered: false
+llm_reason: Python-Erfahrung ist nur aus einem sechsmonatigen Praktikum belegt, nicht mehrjährig. Docker wird nicht erwähnt.
+
+<anforderung>
+{requirement}
+</anforderung>
+
+<abschnitte>
+{chunks}
+</abschnitte>
+"""
+
+def build_confirm_prompt_v2(requirement: str, matches: list[ProfileMatch]) -> str:
+    return CONFIRM_CHUNKS_PROMPT_V2.format(
+        requirement=requirement,
+        chunks=format_chunks(matches),
+        today=date.today().isoformat(),
+    )
 
 def build_extract_prompt(description: str) -> str:
     return EXTRACT_REQUIREMENTS_PROMPT.format(description=description)
