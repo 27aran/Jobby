@@ -69,14 +69,3 @@ def chunk_document(doc: Document) -> list[Chunk]:
         chunks.append(_make_chunk(current_lines, doc))
 
     return chunks
-
-if __name__ == "__main__":
-    for doc in load_documents():
-        chunks = chunk_document(doc)
-        print(repr(doc.text[:1000]))
-
-    for i, chunk in enumerate(chunks, start=1):
-        print(f"===== Chunk {i} | {chunk.source} | Seite {chunk.page} | {len(chunk.text)} Zeichen =====")
-        print(chunk.text)
-        print()
-

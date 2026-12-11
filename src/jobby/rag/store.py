@@ -42,13 +42,3 @@ def index_chunks(chunks: list[Chunk]):
         collection_name=COLLECTION_NAME,
         points=points,
     )
-
-if __name__ == "__main__":
-    chunks = []
-    for doc in load_documents():
-        chunks.extend(chunk_document(doc))
-
-    index_chunks(chunks)
-    print("Chunks:", len(chunks))
-    print("In Qdrant:", get_client().count(COLLECTION_NAME).count)
-    get_client().close()

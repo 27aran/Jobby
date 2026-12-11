@@ -20,7 +20,3 @@ def compute_score(reqs: list[StoredRequirement]) -> float | None:
     else:
         return None
     return round(score, 1)
-
-
-if __name__ == "__main__":
-    print(compute_score(get_requirements("10001-1004108789-S")))

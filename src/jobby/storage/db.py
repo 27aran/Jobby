@@ -181,8 +181,3 @@ def get_sorted_jobs():
     mini_table = conn.execute("SELECT match_score, titel, unternehmen, id FROM Jobs WHERE match_score IS NOT NULL ORDER BY match_score DESC").fetchall()
     conn.close()
     return mini_table
-
-if __name__ == "__main__":
-    jobs = get_jobs_by_status("new")
-    print(len(jobs))
-    print(jobs[0])

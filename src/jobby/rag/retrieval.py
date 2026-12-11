@@ -27,8 +27,3 @@ def search_profile(query: str, limit: int = 3) -> list[ProfileMatch]:
         return profile_matches
     else:
         return []
-
-
-if __name__ == "__main__":
-    for m in search_profile("Conformal Prediction und Bayessche Neuronale Netze", limit=20):
-        print(round(m.score, 3), m.text.split("\n")[1][:50])

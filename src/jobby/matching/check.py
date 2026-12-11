@@ -123,15 +123,3 @@ def quote_is_valid(quote: str, numbers: list[int], matches: list[ProfileMatch]) 
         if 1 <= number <= len(matches) and q in _normalize(matches[number - 1].text):
             return True
     return False
-
-if __name__ == "__main__":
-    job_id = "10001-1004108789-S"
-    job = next(j for j in get_jobs_by_status("new") if j.ref_nr == job_id)
-
-    if not exist_requirements(job_id):
-        reqs = extract_requirements(job.beschreibung)  # dauert ~1 Minute
-        print("Extrahiert:", len(reqs))
-        save_requirements(job_id, reqs)
-
-    for req in get_requirements(job_id):
-        print(check_requirement(req))

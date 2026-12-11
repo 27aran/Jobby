@@ -80,11 +80,3 @@ def fetch_details(job_stelle):
     updated_job = dataclasses.replace(job_stelle, beschreibung = job_descr)
 
     return updated_job
-
-if __name__ == "__main__":
-    stellen = []
-    jobs = search("werkstudent", "Simbabwe", umkreis=20)
-    for job in jobs:
-        updated_job = fetch_details(job)
-        stellen.append(updated_job)
-    print(stellen)

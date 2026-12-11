@@ -38,10 +38,3 @@ def load_documents(folder: Path = settings.profile_dir) -> list[Document]:
             print(f"Übersprungen (Dateityp nicht unterstützt): {path.name}")
 
     return documents
-
-
-if __name__ == "__main__":
-    for doc in load_documents():
-        print(f"=== {doc.source} | Seite {doc.page} | {len(doc.text)} Zeichen ===")
-        print(doc.text)
-        print()

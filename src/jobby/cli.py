@@ -65,7 +65,3 @@ def match_new_jobs():
             print(e, "Oops")
 
     print(f"{job_count} Jobs gemacht, {len(jobs) - job_count} Fehler")
-
-if __name__ == "__main__":
-    #fetch_new_jobs("AI Engineer", "Stuttgart", 30, 25)
-    match_new_jobs()

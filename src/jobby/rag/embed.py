@@ -17,12 +17,3 @@ def embed_texts(texts: list[str], is_query: bool):
     else:
         embeddings = model.encode_document(texts, normalize_embeddings=True)
         return embeddings
-
-if __name__ == "__main__":
-    start = time.time()
-    get_model()
-    print("1. Aufruf:", time.time() - start)
-
-    start = time.time()
-    get_model()
-    print("2. Aufruf:", time.time() - start)

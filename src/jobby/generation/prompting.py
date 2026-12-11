@@ -256,7 +256,3 @@ def build_confirm_prompt(requirement: str, matches: list[ProfileMatch]) -> str:
         chunks=format_chunks(matches),
         date=date.today().isoformat()
     )
-
-if __name__ == "__main__":
-    matches = search_profile("Erfahrung mit Unsicherheitsquantifizierung")
-    print(build_confirm_prompt("Erfahrung mit Unsicherheitsquantifizierung", matches))

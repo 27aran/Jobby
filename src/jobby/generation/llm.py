@@ -71,7 +71,3 @@ def check(requirement: str, chunk: str) -> str:
         f"Abschnitt:\n{chunk}"
     )
     return generate(prompt)
-
-if __name__ == "__main__":
-    print("SAP + Tutor:           ", check("Erfahrung mit SAP", tutor_chunk))
-    print("Unsicherheit + Porsche:", check("Erfahrung mit Unsicherheitsquantifizierung", porsche_chunk))
