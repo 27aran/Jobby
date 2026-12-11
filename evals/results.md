@@ -125,6 +125,41 @@ Confusion matrix v2 (rows = my label, columns = model prediction):
 - Proficiency levels ("very good", "several years", "completed degree") must be explicitly stated in the CV.
 - Requirements I can only confirm from knowledge outside the CV (e.g. German without a stated level) are labeled by what the CV states.
 
+## Run 3: Prompt v3 – strongest evidence (2026-12-11)
+
+### Changes compared to Run 2
+- Removed the "strict recruiter" persona.
+- Added a positive instruction: check all chunks and pick the strongest evidence for each part. A project or job description in which a technology was used counts as experience; a mention in a skills list only counts as knowledge (matches the labeling guidelines).
+
+Everything else unchanged (schema `MatchResultV2`, quote verification, bge-m3, top-k = 3, qwen3.5:4b, temperature 0, same 69 labeled requirements).
+
+### Results
+| Metric | Run 1 (baseline) | Run 2 (v2) | Run 3 (v3) |
+|---|---|---|---|
+| Accuracy (0/1/2) | 0.638 | 0.638 | 0.652 |
+| Accuracy (binary) | 0.797 | 0.681 | 0.710 |
+| Cohen's Kappa | 0.370 | 0.196 | 0.242 |
+
+Confusion matrix v3 (rows = my label, columns = model prediction):
+
+|         | pred 0 | pred 1 | pred 2 |
+|---|---|---|---|
+| **true 0** | 39 | 3 | 0 |
+| **true 1** | 11 | 6 | 1 |
+| **true 2** | 6 | 3 | 0 |
+
+### Interpretation
+- v3 slightly improves on v2 (binary accuracy +2.9 pp, kappa +0.05), but remains below the baseline.
+- The positive instruction works for the targeted case: "Experience with FastAPI" moved from 0 to 1.
+- **The decomposition approach almost never predicts "fully satisfied"** (1 prediction in total). A 2 requires every part to be verified, and the 4B model hesitates on at least one part of most multi-part requirements.
+- **5 of the 9 "fully satisfied" labels are language requirements.** The CV line "Deutsch, Kurdisch, Englisch, Persisch (gutes Niveau)" is ambiguous about which languages the level refers to. Under the labeling guidelines, my labels there are arguably too lenient; the CV should state levels explicitly.
+
+### Conclusion
+Prompt iterations on the 4B model show diminishing returns. The most informative next step is Run 4 (same prompt, larger model) to separate prompt effects from model capacity. Not pursued for now; listed as future work.
+
+
+
+
 ### Next steps
 - **Run 3 (prompt v3):** remove the "strict" persona; add a positive instruction to check all chunks and pick the strongest evidence for each part, where a project or job description using a technology counts as experience.
 - **Run 4:** run the same prompt with a larger model via OpenRouter to separate prompt effects from model capacity.
