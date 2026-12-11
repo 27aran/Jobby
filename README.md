@@ -19,6 +19,8 @@ Everything runs **locally**: embeddings, vector search and the LLM (via Ollama).
    - **verify every quote** the LLM gives against the original chunk text to catch hallucinated evidence.
 5. **Score each job** (weighted: must-have requirements count more than nice-to-haves, soft skills are excluded) and list jobs sorted by fit.
 6. **Evaluate** the matching against a manually labeled dataset.
+7. **Web app** (FastAPI + React): ranked job list, requirement-level verdicts with the CV sections used as evidence, bookmarks, and buttons to search, match and switch the CV, with live progress for every long-running step.
+8. **Switch the CV**: only one CV is active at a time. Switching backs up the database, resets all match results (jobs and extracted requirements are kept, so extraction does not run again) and re-indexes the new CV.
  
 Writing cover letters is intentionally **out of scope**: the system finds and assesses jobs, the application itself is written by the user.
  
@@ -72,6 +74,8 @@ Writing cover letters is intentionally **out of scope**: the system finds and as
 | LLM | Ollama (`qwen3.5:4b`, local); OpenRouter supported as an alternative provider |
 | Structured output | Pydantic schemas |
 | Evaluation | `scikit-learn` metrics |
+| API | FastAPI, uvicorn |
+| Frontend | React, TypeScript, Vite, `lucide-react` icons, Archivo (bundled locally) |
 | Tests | `pytest` |
  
 ---
@@ -185,6 +189,8 @@ Matching runs fully on the local machine. On a CPU-only laptop, one job with abo
 - **Don't trust, verify.** The LLM must return a verbatim quote for every claim. The code checks that the quote really appears in the referenced chunk; otherwise the claim is discarded.
 - **Weighted score.** Must-have requirements weigh 3, nice-to-haves 2. Soft skills are not scored because they can hardly be proven from a CV.
 - **Fail loudly.** API errors raise exceptions instead of returning empty results; database inserts only ignore duplicate keys (`ON CONFLICT DO NOTHING`), not other constraint violations.
+- **Safe CV switch.** Switching the CV deletes all match results, so it always asks for confirmation (terminal prompt in `switch_cv()`, a dialog in the web app), makes a timestamped backup of the database first, and checks `rowcount` on the reset. The new file is read and chunked before anything is changed, so an unreadable file aborts without side effects.
+- **Every score is explainable in the UI.** Each job card shows one box per requirement (fully / partially / not satisfied), so the percentage always breaks down into the verdicts behind it; the detail page shows the reason and the CV sections used as evidence. Long-running steps (search, matching, indexing) report progress through a callback in `cli.py`, which the API exposes and the UI polls.
  
 ---
  
@@ -209,6 +215,8 @@ The matching was evaluated on **69 requirements** randomly sampled (seed 42) fro
 - **The local 4B model seems to be the limiting factor** for the decomposition approach: with all parts required for a "fully satisfied", it almost never predicts 2.
  
 Detailed results, confusion matrices and labeling guidelines are in [`evals/`](evals/).
+
+The baseline judgments are frozen in `evals/results_baseline.json` (`python evals/export_baseline.py`, refuses to overwrite without `--force`), so `evaluate.py` keeps working after a CV switch resets the database. Note that the manual labels refer to the CV they were made against; new prompt experiments (`run_experiment.py`) are only comparable while that CV is indexed.
  
 ---
  
@@ -219,6 +227,8 @@ Detailed results, confusion matrices and labeling guidelines are in [`evals/`](e
 - Duplicate job postings are counted multiple times in the evaluation.
 - The quote check verifies that evidence exists, not that it is relevant to the requirement.
 - Chunking rules are tailored to one CV layout.
+- The web API has no authentication and runs one long task at a time; it is meant for local use only (uvicorn binds to `127.0.0.1` by default).
+- Qdrant runs in local mode and locks its folder, so the API and the Python functions cannot use the index at the same time.
  
 ## Future work
  
@@ -226,10 +236,11 @@ Detailed results, confusion matrices and labeling guidelines are in [`evals/`](e
 - Train a **cross-encoder / reranker** on the labeled data and compare it with the LLM judge (accuracy, latency).
 - **Hybrid retrieval** (keyword + dense) for exact terms such as tool names.
 - LLM-based CV parsing to support arbitrary CV layouts.
-- More tests, logging and a small review UI.
+- More tests and logging.
+- Push progress to the UI via server-sent events instead of polling.
  
 ---
  
 ## Privacy
  
-`profile/`, `data/` and `.env` are excluded via `.gitignore`. When using a cloud provider instead of Ollama, CV excerpts are sent to that provider; check its data retention and training policies first.
+`profile/`, `data/` and `.env` are excluded via `.gitignore` (this includes database backups in `data/backups/` and replaced CVs in `data/cv_archive/`). The web app bundles its font and icons, so the browser makes no requests outside the local server; only the backend talks to the Bundesagentur für Arbeit API. When using a cloud provider instead of Ollama, CV excerpts are sent to that provider; check its data retention and training policies first.
