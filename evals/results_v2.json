@@ -1,0 +1,485 @@
+[
+  {
+    "req_id": 1,
+    "text": "Abgeschlossenes IT-Studium oder vergleichbare Qualifikation",
+    "du": 1,
+    "modell": 0,
+    "grund": "Der Lebenslauf zeigt ein laufendes Studium (seit 2024 bis vsl. 2027), kein abgeschlossenes IT-Studium. Es wird keine vergleichbare Qualifikation genannt."
+  },
+  {
+    "req_id": 2,
+    "text": "Sehr gute Deutschkenntnisse und fließende Englischkenntnisse",
+    "du": 2,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt Deutsch und Englisch nur als Sprachen ohne Angabe des Niveaus. Es steht weder 'sehr gut' noch 'fließend', sodass die spezifischen Qualitätsangaben nicht belegt sind."
+  },
+  {
+    "req_id": 3,
+    "text": "Fortgeschrittene Kenntnisse in Python für den Entwurf skalierbarer KI-Architekturen",
+    "du": 1,
+    "modell": 2,
+    "grund": "Der Abschnitt [1] listet Python explizit als fortgeschrittene Programmiersprache auf. Die technischen Fähigkeiten in Abschnitt [1] (Deep Learning, AI-Engineering) decken die Anforderung nach skalierbaren KI-Architekturen ab."
+  },
+  {
+    "req_id": 4,
+    "text": "Erfahrung mit RAG, GraphRAG und Multi-Agenten-Systemen",
+    "du": 0,
+    "modell": 0,
+    "grund": "Keiner der drei Bestandteile wird durch die Abschnitte belegt. Zwar wird ein 'Multi-Model-Routing' erwähnt, dies ist jedoch kein Multi-Agenten-System. RAG und GraphRAG werden nicht explizit genannt."
+  },
+  {
+    "req_id": 5,
+    "text": "Kenntnisse in der Evaluierung und Integration modernster Modellklassen sowie Prompt-Engineering",
+    "du": 0,
+    "modell": 1,
+    "grund": "Die Anforderung verlangt explizit Kenntnisse in Evaluierung und Integration sowie moderne Modellklassen, was im Lebenslauf nicht erwähnt wird. Nur Prompt-Engineering wird direkt genannt."
+  },
+  {
+    "req_id": 6,
+    "text": "Verständnis von Software-Design-Prinzipien wie SOLID, Clean Architecture und Design Patterns",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt keine der spezifischen Prinzipien SOLID, Clean Architecture oder Design Patterns. Zwar wird 'REST API Design' genannt, dies deckt aber nicht die explizite Anforderung nach den genannten Prinzipien ab."
+  },
+  {
+    "req_id": 7,
+    "text": "Erfahrung im Management großer, komplexer Enterprise-Codebases",
+    "du": 1,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt keine Management-Erfahrung, sondern nur operative Tätigkeiten wie Datenanalyse und Einarbeitung. Es werden auch keine großen Enterprise-Codebases genannt."
+  },
+  {
+    "req_id": 8,
+    "text": "Kenntnisse in der Integration von Graphdatenbanken und Retrieval-Infrastrukturen",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt keine Graphdatenbanken oder Retrieval-Infrastrukturen. Es werden zwar Embedding-Modelle und LLM-Integrationen genannt, aber dies deckt die spezifischen Anforderungen nicht ab."
+  },
+  {
+    "req_id": 9,
+    "text": "Erfahrung mit API-Design, Cloud-Diensten (Azure, AWS, GCP) und Daten-Pipelines für GenAI",
+    "du": 1,
+    "modell": 1,
+    "grund": "[Beleg nicht verifiziert] API-Design wird explizit genannt. Cloud-Dienste wie Azure, AWS oder GCP werden im Lebenslauf nicht erwähnt. Die Pipeline-Erfahrung bezieht sich auf ein ML-Projekt und deckt den GenAI-Aspekt implizit ab."
+  },
+  {
+    "req_id": 13,
+    "text": "Sehr gute Kenntnisse von Python und relevanten Frameworks zur LLM-Orchestrierung",
+    "du": 1,
+    "modell": 0,
+    "grund": "Das Niveau 'sehr gute Kenntnisse' wird im Lebenslauf nicht explizit genannt, obwohl Python als fortgeschritten bezeichnet wird. Es fehlt ein wörtlicher Beleg für spezifische Frameworks zur LLM-Orchestrierung."
+  },
+  {
+    "req_id": 14,
+    "text": "Konzeption und Implementierung von semantischen Suchen, Chunking-Strategien und RAG-Architekturen mit VectorDBs",
+    "du": 0,
+    "modell": 0,
+    "grund": "Keiner der Abschnitte erwähnt semantische Suchen, Chunking-Strategien, RAG-Architekturen oder explizit VectorDBs. Die genannten Technologien werden implizit durch Tools wie Sentence Transformers oder OpenRouter angedeutet, aber nicht direkt belegt."
+  },
+  {
+    "req_id": 15,
+    "text": "API-Design für die Integration und Bereitstellung von KI-Services",
+    "du": 1,
+    "modell": 2,
+    "grund": "Die Anforderung wird durch explizite Erwähnungen von API-Design, LLM-Integration und Deployment in den Abschnitten belegt. Es werden keine Annahmen über die spezifische Art der KI-Services getroffen."
+  },
+  {
+    "req_id": 16,
+    "text": "Erfahrung mit autonomen Multi-Agenten-Systemen",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt Deep Learning und LLM-Engineering, aber nicht spezifisch autonome Multi-Agenten-Systeme. Es gibt keine wörtliche Belegstelle für diese Anforderung."
+  },
+  {
+    "req_id": 17,
+    "text": "DevOps-Grundlagen zur Softwarebereitstellung",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt zwar API-Design und Tools wie Git oder veraPDF, aber keine spezifischen DevOps-Konzepte (z. B. CI/CD, Containerisierung, Orchestrierung). Die Anforderung ist zu spezifisch, um durch die allgemeinen Nennung von Programmiersprachen oder Projektbeschreibungen belegt zu sein."
+  },
+  {
+    "req_id": 21,
+    "text": "Sehr gute Deutschkenntnisse und gute Englischkenntnisse",
+    "du": 2,
+    "modell": 0,
+    "grund": "Der Lebenslauf listet Deutsch und Englisch auf, aber das Niveau wird nicht als 'gut' oder 'sehr gut' spezifiziert. Es steht nur 'gutes Niveau' für Persisch und 'Grundkenntnisse' für Französisch."
+  },
+  {
+    "req_id": 22,
+    "text": "Abgeschlossenes IT-Studium oder vergleichbare Qualifikation",
+    "du": 1,
+    "modell": 0,
+    "grund": "Der Lebenslauf zeigt ein laufendes Studium (seit 2024 bis vsl. 2027), kein abgeschlossenes IT-Studium. Es wird keine vergleichbare Qualifikation genannt."
+  },
+  {
+    "req_id": 23,
+    "text": "Expertenkenntnisse in der Architektur und dem Betrieb global skalierbarer Enterprise-Cloud-Infrastrukturen für geschäftskritische KI-Systeme",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt zwar Python und LLMs, aber keine Architektur oder Cloud-Infrastruktur. Es fehlt jede Erwähnung von Enterprise-Umgebungen oder geschäftskritischen Systemen."
+  },
+  {
+    "req_id": 24,
+    "text": "Erfahrung mit LLMOps auf Enterprise-Ebene einschließlich End-to-End Tracing, Continuous Evaluation, Monitoring und automatisierter Test-Pipelines",
+    "du": 0,
+    "modell": 0,
+    "grund": "Keiner der fünf Bestandteile wird im Lebenslauf erwähnt. Der Kandidat hat zwar LLM-Integrationen und Python-Pipelines realisiert, aber spezifische LLMOps-Konzepte wie Tracing, Evaluation oder Monitoring fehlen vollständig."
+  },
+  {
+    "req_id": 25,
+    "text": "Fähigkeit zur Performance- und Inferenz-Tuning von LLMs im Produktivbetrieb durch Quantisierung, GPU-Auslastung und Serving-Optimierung",
+    "du": 0,
+    "modell": 0,
+    "grund": "Keiner der Abschnitte erwähnt Quantisierung, GPU-Auslastung oder Serving-Optimierung. Die genannten Fähigkeiten sind nicht explizit belegt."
+  },
+  {
+    "req_id": 26,
+    "text": "Kenntnisse in der Etablierung unternehmensweiter AI FinOps Strategien zur Kostenkontrolle und -optimierung",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt keine FinOps-Strategien, Kostenkontrolle oder Optimierung im unternehmerischen Kontext. Es werden nur technische KI-Fähigkeiten und ein Praktikum in der Datannotation aufgeführt."
+  },
+  {
+    "req_id": 27,
+    "text": "Verständnis für Sicherheits- und Compliance-Standards im Bereich Enterprise Security, API-Security und Verschlüsselung",
+    "du": 0,
+    "modell": 0,
+    "grund": "Keiner der vier Bestandteile wird im Lebenslauf erwähnt. Es gibt keine explizite Nennung von Sicherheitsstandards, Enterprise Security, API-Security oder Verschlüsselung."
+  },
+  {
+    "req_id": 28,
+    "text": "Erfahrung in der fachlichen Leitung von DevOps- oder Platform-Engineering-Teams und Definition technischer Standards",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt keine Leitung von DevOps- oder Platform-Engineering-Teams. Die Tätigkeit als Tutor bezieht sich auf Datenstrukturen und Algorithmen, nicht auf technische Standards im Engineering-Kontext."
+  },
+  {
+    "req_id": 32,
+    "text": "Sehr gute Deutschkenntnisse und fließende Englischkenntnisse",
+    "du": 2,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt Deutsch und Englisch nur als Sprachen ohne Angabe des Niveaus. Es steht weder 'sehr gut' noch 'fließend', sodass die spezifischen Qualitätsangaben nicht belegt sind."
+  },
+  {
+    "req_id": 33,
+    "text": "Abgeschlossenes IT-Studium oder eine vergleichbare Qualifikation",
+    "du": 1,
+    "modell": 0,
+    "grund": "Der Lebenslauf zeigt ein laufendes Studium (seit 2024 bis vsl. 2027), kein abgeschlossenes IT-Studium. Eine vergleichbare Qualifikation wird nicht explizit genannt."
+  },
+  {
+    "req_id": 34,
+    "text": "Kenntnisse in Serverless LLM Serving und anderen wegweisenden Cloud-Trends zur Anpassung der Betriebsinfrastruktur",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt zwar LLM-Integration und Prompt-Engineering, aber nicht spezifisch Serverless Serving oder Cloud-Trends zur Infrastruktur. Es gibt keine wörtliche Belegstelle für diese Anforderungen."
+  },
+  {
+    "req_id": 35,
+    "text": "Erfahrung im Entwurf und Betrieb von LLMOps-Pipelines für Deployment, Monitoring und Evaluation",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt LLM-Integration und Prompt-Engineering, aber nicht spezifisch LLMOps-Pipelines. Es fehlen explizite Hinweise auf Deployment-, Monitoring- oder Evaluationsprozesse."
+  },
+  {
+    "req_id": 36,
+    "text": "Kenntnisse in Cloud-Plattformen (Azure, AWS oder GCP) und deren spezifischen KI-Diensten",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt keine Cloud-Plattformen wie Azure, AWS oder GCP. Zwar werden KI-Frameworks und Tools genannt, aber spezifische Cloud-Dienste fehlen vollständig."
+  },
+  {
+    "req_id": 37,
+    "text": "Erfahrung mit DevOps-Tools zur Container-Orchestrierung und CI/CD-Pipelines",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt Python-Pipelines und LLM-Integrationen, aber keine spezifischen DevOps-Tools oder Container-Orchestrierung. Es gibt auch keinen expliziten Bezug zu CI/CD-Pipelines."
+  },
+  {
+    "req_id": 38,
+    "text": "Kenntnisse in Infrastructure as Code (IaC) mit Tools wie Terraform",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt keine Infrastruktur als Code (IaC) oder den spezifischen Tool 'Terraform'. Die aufgeführten Tools wie veraPDF und pikepdf sind nicht IaC-Tools."
+  },
+  {
+    "req_id": 39,
+    "text": "Verständnis für Inferenz-Optimierungstechniken und Kostenkontrolle im Bereich AI FinOps",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt weder Inferenz-Optimierung noch FinOps. Zwar stehen Hyperparameter-Tuning und Fine-Tuning unter den Kenntnissen, aber dies sind Trainings- oder Modelloptimierungsverfahren, keine spezifischen Inferenz-Optimierungstechniken, und es fehlt jegliche Bezugnahme auf Kostenkontrolle."
+  },
+  {
+    "req_id": 40,
+    "text": "Kenntnisse in Sicherheits- und Compliance-Standards im Umgang mit Unternehmensdaten in Cloud-Umgebungen",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt keine Sicherheits- oder Compliance-Standards. Es werden zwar Unternehmensdaten (Porsche AG) und Datenanalyse genannt, aber nicht in Cloud-Umgebungen im Kontext von Sicherheit."
+  },
+  {
+    "req_id": 43,
+    "text": "Sehr gute Deutschkenntnisse",
+    "du": 2,
+    "modell": 0,
+    "grund": "Der Lebenslauf listet Deutsch als Sprache auf, gibt aber kein spezifisches Niveau an. Das in Abschnitt [1] genannte 'gute Niveau' bezieht sich explizit auf Persisch und nicht auf Deutsch."
+  },
+  {
+    "req_id": 44,
+    "text": "Gute Englischkenntnisse",
+    "du": 2,
+    "modell": 0,
+    "grund": "Der Lebenslauf listet Englisch zwar auf, gibt aber kein spezifisches Niveau an. Im Gegensatz zu Französisch (Grundkenntnisse) oder Persisch (gutes Niveau) fehlt hier jede Qualifikation."
+  },
+  {
+    "req_id": 45,
+    "text": "Abgeschlossenes IT-Studium oder eine vergleichbare Qualifikation",
+    "du": 1,
+    "modell": 0,
+    "grund": "Der Lebenslauf zeigt ein laufendes Studium (seit 2024 bis vsl. 2027), kein abgeschlossenes IT-Studium. Eine vergleichbare Qualifikation wird nicht explizit genannt."
+  },
+  {
+    "req_id": 46,
+    "text": "Mehrjährige Berufserfahrung als AI Engineer oder vergleichbare Rolle mit Fokus auf die Entwicklung und den Betrieb produktiver AI-Lösungen",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt ein Praktikum als Data Scientist bei Porsche AG, aber nicht als 'AI Engineer' oder eine vergleichbare Rolle mit Fokus auf den Betrieb. Zudem steht kein expliziter Hinweis auf 'mehrjährige Berufserfahrung', da das Studium noch läuft und das Praktikum als Teil der Ausbildung beschrieben wird."
+  },
+  {
+    "req_id": 47,
+    "text": "Sehr gute Kenntnisse in Python sowie Erfahrung in der Integration von AI-Anwendungen",
+    "du": 1,
+    "modell": 1,
+    "grund": "Das Niveau 'sehr gute Kenntnisse' wird durch 'fortgeschritten' nicht belegt. Die Integration von AI-Anwendungen ist durch den Eintrag 'LLM-Integration' im Abschnitt 1 belegt."
+  },
+  {
+    "req_id": 48,
+    "text": "Praxiserfahrung mit GenAI-Technologien, Large Language Models, Agenten-Systemen und Voice-AI-Lösungen",
+    "du": 1,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt zwar LLM-Engineering und Integration, aber nicht spezifisch GenAI-Technologien, Agenten-Systeme oder Voice-AI. Die Projekte beschreiben nur Sentence Transformers und REST APIs ohne explizite Erwähnung der geforderten Systeme."
+  },
+  {
+    "req_id": 49,
+    "text": "Kenntnisse in Taktile, Microsoft Power Platform oder Conversational-AI-Plattformen",
+    "du": 0,
+    "modell": 0,
+    "grund": "Keiner der drei spezifischen Anforderungen (Taktile, Microsoft Power Platform, Conversational-AI-Plattformen) wird im Lebenslauf erwähnt. Zwar werden allgemeine KI-Kenntnisse und Tools wie FastAPI gelistet, aber keine der geforderten Plattformen."
+  },
+  {
+    "req_id": 50,
+    "text": "Erfahrung im Betrieb produktiver AI-Lösungen einschließlich Monitoring, Evaluierung, Versionierung und kontinuierlicher Optimierung",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt zwar ML-Engineering und Fine-Tuning, aber keine der spezifischen Anforderungen wie Monitoring, Evaluierung oder Versionierung. Zudem fehlt jede Angabe zu produktiven Betriebsprozessen."
+  },
+  {
+    "req_id": 51,
+    "text": "Gute Kenntnisse moderner Cloud-Plattformen, APIs und Integrationskonzepte für AI-Anwendungen",
+    "du": 0,
+    "modell": 1,
+    "grund": "[Beleg nicht verifiziert] Der Bestandteil zu Cloud-Plattformen ist nicht belegt, da keine spezifischen Cloud-Dienste erwähnt werden. Die API-Kenntnisse und AI-Integrationskonzepte sind durch die explizite Nennung von FastAPI, REST API Design und LLM-Integration gedeckt."
+  },
+  {
+    "req_id": 54,
+    "text": "Mehrjährige Berufserfahrung als AI Engineer oder vergleichbare Rolle mit Fokus auf die Entwicklung und den Betrieb produktiver AI-Lösungen",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt ein Praktikum als Data Scientist bei Porsche AG, aber nicht als 'AI Engineer' oder eine vergleichbare Rolle mit Fokus auf den Betrieb. Zudem steht kein expliziter Hinweis auf 'mehrjährige Berufserfahrung', da das Studium noch läuft und das Praktikum als Teil der Ausbildung beschrieben wird."
+  },
+  {
+    "req_id": 55,
+    "text": "Sehr gute Kenntnisse in Python sowie Erfahrung in der Integration von AI-Anwendungen",
+    "du": 1,
+    "modell": 1,
+    "grund": "Das Niveau 'sehr gute Kenntnisse' wird durch 'fortgeschritten' nicht belegt. Die Integration von AI-Anwendungen ist durch den Eintrag 'LLM-Integration' im Abschnitt 1 belegt."
+  },
+  {
+    "req_id": 56,
+    "text": "Praxiserfahrung mit GenAI-Technologien, Large Language Models, Agenten-Systemen und Voice-AI-Lösungen",
+    "du": 1,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt zwar LLM-Engineering und Integration, aber nicht spezifisch GenAI-Technologien, Agenten-Systeme oder Voice-AI. Die Projekte beschreiben nur Sentence Transformers und REST APIs ohne explizite Erwähnung der geforderten Systeme."
+  },
+  {
+    "req_id": 57,
+    "text": "Kenntnisse in Taktile, Microsoft Power Platform oder Conversational-AI-Plattformen",
+    "du": 0,
+    "modell": 0,
+    "grund": "Keiner der drei spezifischen Anforderungen (Taktile, Microsoft Power Platform, Conversational-AI-Plattformen) wird im Lebenslauf erwähnt. Zwar werden allgemeine KI-Kenntnisse und Tools wie FastAPI gelistet, aber keine der geforderten Plattformen."
+  },
+  {
+    "req_id": 58,
+    "text": "Erfahrung im Betrieb produktiver AI-Lösungen einschließlich Monitoring, Evaluierung, Versionierung und kontinuierlicher Optimierung",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt zwar ML-Engineering und Fine-Tuning, aber keine der spezifischen Anforderungen wie Monitoring, Evaluierung oder Versionierung. Zudem fehlt jede Angabe zu produktiven Betriebsprozessen."
+  },
+  {
+    "req_id": 59,
+    "text": "Gute Kenntnisse moderner Cloud-Plattformen, APIs und Integrationskonzepte für AI-Anwendungen",
+    "du": 1,
+    "modell": 1,
+    "grund": "[Beleg nicht verifiziert] Der Bestandteil zu Cloud-Plattformen ist nicht belegt, da keine spezifischen Cloud-Dienste erwähnt werden. Die API-Kenntnisse und AI-Integrationskonzepte sind durch die explizite Nennung von FastAPI, REST API Design und LLM-Integration gedeckt."
+  },
+  {
+    "req_id": 62,
+    "text": "Mindestens drei Jahre Erfahrung in der Softwareentwicklung mit Python",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt ein laufendes Studium und keine konkrete Dauer der Praxiserfahrung, sodass die geforderte Mindestzeit von drei Jahren nicht belegt ist. Python wird zwar als fortgeschrittene Programmiersprache aufgeführt, aber es fehlt eine explizite Angabe zur Länge der damit verbundenen Erfahrung."
+  },
+  {
+    "req_id": 63,
+    "text": "Mindestens ein Jahr produktive Erfahrung in KI-Projekten",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf zeigt nur ein Praktikum von drei Monaten und eine Tätigkeit als AI Trainer für einen Zeitraum von neun Monaten. Keine dieser Perioden erreicht das geforderte Mindestmaß von einem Jahr."
+  },
+  {
+    "req_id": 64,
+    "text": "Abgeschlossenes Studium der Data Science, Informatik, Mathematik oder vergleichbare Qualifikation",
+    "du": 1,
+    "modell": 0,
+    "grund": "Der Lebenslauf listet ein laufendes Bachelor-Studium auf, das erst im Jahr 2027 endet. Es wird kein abgeschlossenes Studium erwähnt."
+  },
+  {
+    "req_id": 65,
+    "text": "Fundierte Python-Kenntnisse einschließlich objektorientierter Programmierung, automatisierter Tests und Performance-Optimierung",
+    "du": 1,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt Python als fortgeschrittene Programmiersprache, aber nicht explizit im Kontext von objektorientierter Programmierung oder automatisierten Tests. Performance-Optimierung wird nicht genannt."
+  },
+  {
+    "req_id": 66,
+    "text": "Praxiserfahrung mit großen Sprachmodellen, Prompt Engineering, Retrieval-Augmented Generation (RAG) und API-Anbindung über Bibliotheken wie LangChain",
+    "du": 1,
+    "modell": 1,
+    "grund": "RAG und die spezifische Bibliothek LangChain werden im Lebenslauf nicht erwähnt. Die API-Anbindung wird zwar durch FastAPI und REST Design belegt, aber nicht explizit über LangChain."
+  },
+  {
+    "req_id": 67,
+    "text": "Sicherer Umgang mit SQL und unterschiedlichen Datenbanken",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt SQL nur als 'Grundkenntnisse' ohne Bezug zu Sicherheit oder verschiedenen Datenbanken. Es gibt keine explizite Erwähnung von Sicherheitsaspekten oder der Arbeit mit unterschiedlichen Datenbanktypen."
+  },
+  {
+    "req_id": 68,
+    "text": "Erfahrung mit mindestens einer Cloud-Plattform wie Microsoft Azure, AWS oder Google Cloud",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt keine spezifischen Cloud-Plattformen. Die genannten Anbieter (Azure, AWS, Google Cloud) werden nicht explizit genannt."
+  },
+  {
+    "req_id": 70,
+    "text": "Sehr gute Deutschkenntnisse (mind. C1) in Wort und Schrift sowie gute Englischkenntnisse (mind. B2)",
+    "du": 1,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt Deutsch und Englisch nur als Sprachen ohne Angabe des Niveaus oder einer spezifischen Zertifizierung wie C1/B2. Es lässt sich nicht feststellen, ob die geforderten Mindestniveaus erreicht wurden."
+  },
+  {
+    "req_id": 71,
+    "text": "Erfahrung im Gesundheitswesen, Dokumentenverarbeitung oder DevSecOps mit Kubernetes und Terraform",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt weder das Gesundheitswesen noch DevSecOps. Zwar stehen Microsoft Word und veraPDF unter Tools, aber dies ist keine Dokumentenverarbeitung im Sinne der Anforderung. Kubernetes und Terraform werden nicht genannt."
+  },
+  {
+    "req_id": 91,
+    "text": "Erfahrung mit FastAPI",
+    "du": 2,
+    "modell": 0,
+    "grund": "Das Wort 'FastAPI' erscheint im Abschnitt nur als Teil einer Liste von Techniken ('LLM & AI Engineering'), nicht jedoch in einem Kontext, der explizite Erfahrung oder Anwendung beschreibt."
+  },
+  {
+    "req_id": 92,
+    "text": "Kenntnisse in TypeScript",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt Programmiersprachen wie Python und Java sowie JavaScript, aber nicht TypeScript. Es gibt keine explizite Erwähnung von TypeScript in den Abschnitten."
+  },
+  {
+    "req_id": 93,
+    "text": "Erfahrung mit Kubernetes",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt explizit nur Python, Java, FastAPI und HTML/CSS/JS. Es gibt keine Erwähnung von Kubernetes oder verwandten Container-Technologien."
+  },
+  {
+    "req_id": 94,
+    "text": "Kenntnisse in Docker",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt keine Tools oder Containerisierungstechnologien wie Docker. Die aufgeführten Kenntnisse beschränken sich auf Programmiersprachen, Datenwissenschafts-Tools und andere Softwareentwicklungsumgebungen."
+  },
+  {
+    "req_id": 118,
+    "text": "Mehr als sieben Jahre Erfahrung in Plattform-, DevOps-, Cloud- oder ML-Engineering mit technischer Führung oder Architekturverantwortung",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf zeigt ein laufendes Studium und ein Tutorium, was weder mehr als sieben Jahre noch die geforderten Engineering- oder Führungserfahrung belegt. Die spezifischen Domänen (DevOps, Cloud) fehlen ebenfalls."
+  },
+  {
+    "req_id": 159,
+    "text": "Kenntnisse im Bereich RAG und Umgang mit Vektordatenbanken",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt zwar Embedding-Modelle und LLM-Integration, aber nicht explizit RAG oder Vektordatenbanken. Ohne direkte Erwähnung kann keine implizite Zuahme getroffen werden."
+  },
+  {
+    "req_id": 192,
+    "text": "Kenntnisse im Gesundheitswesen und Erfahrung mit Dokumentenverarbeitung, Agentic AI oder DevSecOps",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt keine Kenntnisse im Gesundheitswesen. Die Erfahrung mit Microsoft Word ist als technisches Werkzeug in der Liste aufgeführt, aber es wird kein Kontext zur Dokumentenverarbeitung (z.B. OCR, PDF-Verarbeitung für Dokumente) gegeben. Es gibt keine explizite Erwähnung von Agentic AI oder DevSecOps."
+  },
+  {
+    "req_id": 195,
+    "text": "Praxiserprobte Programmierkenntnisse in Python und/oder R sowie SQL",
+    "du": 2,
+    "modell": 0,
+    "grund": "Das Zitat aus Abschnitt 2 erwähnt zwar 'Praxiserfahrung', aber nicht spezifisch für Python oder R. Das Zitat aus Abschnitt 1 bestätigt SQL-Kenntnisse, aber das Niveau 'Grundkenntnisse' entspricht nicht dem geforderten 'Praxiserprobten' Status."
+  },
+  {
+    "req_id": 199,
+    "text": "Kenntnisse in Scala",
+    "du": 0,
+    "modell": 0,
+    "grund": "Scala wird in den technischen Kenntnissen nicht erwähnt. Die Abschnitte listen nur Python, Java, SQL und andere Sprachen auf."
+  },
+  {
+    "req_id": 207,
+    "text": "Praxiserfahrung mit Cloud-Plattformen (Azure, AWS oder GCP)",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt keine spezifischen Cloud-Plattformen wie Azure, AWS oder GCP. Die Erfahrung bei Porsche AG wird als 'Data Scientist' beschrieben, ohne den genutzten Infrastruktur-Betreiber zu nennen."
+  },
+  {
+    "req_id": 216,
+    "text": "Sehr gute Programmierkenntnisse in Python",
+    "du": 2,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt zwar fortgeschrittene Kenntnisse in Python und ein Praktikum mit Python-Tools, enthält aber keine explizite Angabe zum Niveau 'sehr gute' Programmierkenntnisse. Die Kombination aus Sprachkenntnis und Projektpraxis reicht nicht aus, um diese spezifische Formulierung zu belegen."
+  },
+  {
+    "req_id": 218,
+    "text": "Kenntnisse in Modellvalidierung, Hyperparameter-Tuning und Deployment",
+    "du": 0,
+    "modell": 1,
+    "grund": "Modellvalidierung und Deployment werden im Lebenslauf nicht erwähnt. Hyperparameter-Tuning wird in Abschnitt [1] explizit genannt."
+  },
+  {
+    "req_id": 219,
+    "text": "Kenntnisse in Softwareentwicklung mit Git, Docker, Schnittstellen (z. B. FastAPI) und Cloud Services",
+    "du": 2,
+    "modell": 1,
+    "grund": "Die Anforderung besteht aus mehreren getrennten Begriffen. Git und FastAPI werden explizit genannt, Docker und Cloud Services fehlen im Lebenslauf komplett. Der allgemeine Begriff 'Softwareentwicklung' wird nicht spezifisch belegt."
+  },
+  {
+    "req_id": 223,
+    "text": "Kenntnisse zu ethischen und datenschutzrechtlichen Aspekten der KI",
+    "du": 0,
+    "modell": 0,
+    "grund": "Der Lebenslauf erwähnt keine ethischen oder datenschutzrechtlichen Aspekte explizit. Die genannten Projekte betreffen nur technische Implementierungen ohne Bezug zu Compliance oder Ethik."
+  }
+]

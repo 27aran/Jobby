@@ -1,9 +1,16 @@
 import csv
+import json
 from pathlib import Path
 
-from jobby.storage.db import get_sorted_jobs, get_jobs_by_status, _connect
 from sklearn.metrics import cohen_kappa_score, accuracy_score, confusion_matrix
 LABELS_FILE = Path(__file__).parent / "labels.csv"
+BASELINE_FILE = Path(__file__).parent / "results_baseline.json"
+
+
+def load_baseline() -> dict[int, dict]:
+    with open(BASELINE_FILE, encoding="utf-8") as f:
+        judgments = json.load(f)
+    return {j["id"]: j for j in judgments}
 
 
 def load_labels() -> list[dict]:
@@ -23,13 +30,10 @@ def load_labels() -> list[dict]:
 def create_true_pred_lists(labels: list[dict]) -> tuple[list, list]:
     y_true = []
     y_pred = []
-    conn = _connect()
-    pred_list = conn.execute("SELECT id, satisfied FROM requirements WHERE satisfied IS NOT NULL").fetchall()
-    conn.close()
-    predictions = dict(pred_list)
+    baseline = load_baseline()
     for label in labels:
         y_true.append(label["urteil"])
-        y_pred.append(predictions[label["req_id"]])
+        y_pred.append(baseline[label["req_id"]]["satisfied"])
     return y_true, y_pred
 
 def compute_metrics(y_true, y_pred):

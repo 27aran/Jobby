@@ -49,3 +49,8 @@ class StoredRequirement:
     satisfied: int | None = None
     llm_reason: str | None = None
     evidence_chunks: list[str] = field(default_factory=list)
+
+@dataclass
+class ResetResult:
+    requirements_reset: int
+    jobs_reset: int

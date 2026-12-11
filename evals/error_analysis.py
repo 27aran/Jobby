@@ -1,18 +1,19 @@
 from jobby.rag.retrieval import search_profile
 from jobby.storage.db import _connect
-from evaluate import load_labels
+from evaluate import load_labels, load_baseline
 
 
 def load_model_results() -> dict[int, dict]:
+    # Urteile aus der eingefrorenen Baseline, Anforderungstext aus der DB (bleibt beim CV-Wechsel erhalten)
+    baseline = load_baseline()
     conn = _connect()
-    rows = conn.execute(
-        "SELECT id, text, satisfied, llm_reason FROM requirements WHERE satisfied IS NOT NULL"
-    ).fetchall()
+    rows = conn.execute("SELECT id, text FROM requirements").fetchall()
     conn.close()
+    texts = dict(rows)
 
     return {
-        req_id: {"text": text, "satisfied": satisfied, "reason": reason}
-        for req_id, text, satisfied, reason in rows
+        req_id: {"text": texts.get(req_id, ""), "satisfied": j["satisfied"], "reason": j["llm_reason"]}
+        for req_id, j in baseline.items()
     }
 
 

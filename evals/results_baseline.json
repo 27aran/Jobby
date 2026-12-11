@@ -1,0 +1,917 @@
+[
+  {
+    "id": 1,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student (Bachelor of Science in Software Engineering) und hat keine abgeschlossene Qualifikation vorzuweisen."
+  },
+  {
+    "id": 2,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat verfügt über gute Deutschkenntnisse (explizit genannt) und fließende Englischkenntnisse (gutes Niveau), was die Anforderung vollständig erfüllt."
+  },
+  {
+    "id": 3,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit fortgeschrittene Kenntnisse in Python angegeben und Erfahrung im Bereich Deep Learning & AI sowie LLM-Engineering, was die Anforderung nach fortgeschrittenen Kenntnissen für KI-Architekturen erfüllt."
+  },
+  {
+    "id": 4,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks belegen Erfahrung mit Deep Learning, LLMs und Python-Pipelines, aber es gibt keine explizite Erwähnung von RAG, GraphRAG oder Multi-Agenten-Systemen."
+  },
+  {
+    "id": 5,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit Kenntnisse in Prompt-Engineering und LLM-Integration sowie Erfahrung mit modernen Modellklassen (Embedding-Modelle, Fine-Tuning) dokumentiert."
+  },
+  {
+    "id": 6,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student mit Fokus auf ML/AI und hat keine explizite Erfahrung oder Kenntnisse in Software-Design-Prinzipien wie SOLID, Clean Architecture oder Design Patterns belegt."
+  },
+  {
+    "id": 7,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung im Management großer Enterprise-Codebases; sein Profil beschränkt sich auf Data Science und ML-Engineering ohne jegliche Führungserfahrung oder Kenntnisse in großen Codebasen."
+  },
+  {
+    "id": 8,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung oder Kenntnisse in Graphdatenbanken oder Retrieval-Infrastrukturen belegt. Die genannten Skills (Python, Java, SQL, ML-Frameworks) decken diese Anforderung nicht ab."
+  },
+  {
+    "id": 9,
+    "satisfied": 1,
+    "llm_reason": "Der Kandidat hat Erfahrung mit API-Design (FastAPI, REST) und Daten-Pipelines für GenAI/LLM, fehlt aber explizite Erwähnung von Cloud-Diensten wie Azure, AWS oder GCP."
+  },
+  {
+    "id": 13,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat fortgeschrittene Kenntnisse in Python und relevante Frameworks zur LLM-Orchestrierung (FastAPI, OpenRouter) nachgewiesen."
+  },
+  {
+    "id": 14,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks belegen zwar Kenntnisse in NLP, Embedding-Modellen und LLM-Integration, aber es fehlt jede direkte Erwähnung oder konkrete Erfahrung mit RAG-Architekturen, Chunking-Strategien oder der Konzeption/Implementierung von semantischen Suchen als eigenständiges System."
+  },
+  {
+    "id": 15,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit Erfahrung im Design von REST APIs (FastAPI) und LLM-Integrationen, was direkt zur Anforderung API-Design für KI-Services passt."
+  },
+  {
+    "id": 16,
+    "satisfied": 0,
+    "llm_reason": "Keine Erfahrung mit autonomen Multi-Agenten-Systemen im CV nachweisbar."
+  },
+  {
+    "id": 17,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine explizite Erfahrung mit DevOps-Tools (wie Docker, Kubernetes, CI/CD-Pipelines, Cloud-Plattformen) oder Softwarebereitstellungsprozessen dokumentiert. Die genannten Projekte konzentrieren sich auf Python-Programmierung und LLM-Integration, nicht auf Deployment-Infrastruktur."
+  },
+  {
+    "id": 18,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine explizite Erfahrung mit agilen Methoden oder Clean-Code-Prinzipien genannt."
+  },
+  {
+    "id": 21,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat behauptet explizit gute Deutschkenntnisse und gute Englischkenntnisse im Abschnitt Sprachen & Interessen."
+  },
+  {
+    "id": 22,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat einen Bachelor of Science in Software Engineering abgeschlossen (oder ist im Abschlussprozess), was der geforderten Qualifikation entspricht."
+  },
+  {
+    "id": 23,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student mit Fokus auf ML/AI und hat keine Erfahrung in der Architektur oder dem Betrieb von Enterprise-Cloud-Infrastrukturen."
+  },
+  {
+    "id": 24,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks belegen keine Erfahrung mit LLMOps auf Enterprise-Ebene, End-to-End Tracing oder automatisierten Test-Pipelines. Es werden zwar LLM-Integrationen und Python-Pipelines erwähnt, aber nicht im Kontext von Enterprise-LLMOps, Monitoring oder Continuous Evaluation."
+  },
+  {
+    "id": 25,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks belegen Kenntnisse in ML-Engineering und Fine-Tuning, aber keine spezifischen Fähigkeiten im Bereich Performance-Tuning, Quantisierung oder Serving-Optimierung von LLMs."
+  },
+  {
+    "id": 26,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung in der Etablierung unternehmensweiter Strategien oder Kenntnisse in FinOps/Kostenkontrolle. Seine Projekte beschränken sich auf Datannotation und Prompt-Engineering ohne Bezug zu Kostenoptimierung."
+  },
+  {
+    "id": 27,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine explizite Erfahrung oder Kenntnisse in Sicherheitsstandards, Compliance, API-Security oder Verschlüsselung angegeben. Die Erwähnung von 'PDF-Barrierefreiheit' ist kein Ersatz für Enterprise Security oder Compliance-Standards."
+  },
+  {
+    "id": 28,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student mit Fokus auf Data Science und ML, hat keine Erfahrung in der fachlichen Leitung von DevOps- oder Platform-Engineering-Teams und keine Angabe zur Definition technischer Standards."
+  },
+  {
+    "id": 32,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat verfügt über gute Deutschkenntnisse (explizit genannt) und fließende Englischkenntnisse (impliziert durch gutes Niveau in einer zweiten Sprache neben Deutsch im Kontext von internationalen Tech-Stellen und ML-Tools)."
+  },
+  {
+    "id": 33,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat einen Bachelor of Science in Software Engineering abgeschlossen (oder ist im Abschlussprozess), was einer vergleichbaren Qualifikation entspricht."
+  },
+  {
+    "id": 34,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine explizite Erfahrung mit Serverless LLM Serving oder Cloud-Trends zur Anpassung der Betriebsinfrastruktur genannt. Die Erwähnung von FastAPI und LLM-Integration bezieht sich auf API-Ebene, nicht auf Infrastruktur-Serving."
+  },
+  {
+    "id": 35,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat zwar Erfahrung mit LLM-Engineering und Python-Pipelines, aber es gibt keine explizite Erwähnung von LLMOps-Pipelines im Kontext von Deployment, Monitoring oder Evaluation."
+  },
+  {
+    "id": 36,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung mit Cloud-Plattformen (Azure, AWS oder GCP) oder deren spezifischen KI-Diensten in seinem Profil oder seinen technischen Kenntnissen."
+  },
+  {
+    "id": 37,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks belegen keine Erfahrung mit DevOps-Tools zur Container-Orchestrierung (z.B. Kubernetes) oder CI/CD-Pipelines, sondern nur Python-Skripte und GUI-Entwicklung."
+  },
+  {
+    "id": 38,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung mit Infrastructure as Code (IaC) oder spezifischen Tools wie Terraform belegt."
+  },
+  {
+    "id": 39,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks belegen Kenntnisse in ML-Techniken und Tools, aber es gibt keine explizite Erwähnung von Inferenz-Optimierungstechniken oder Kostenkontrolle (FinOps)."
+  },
+  {
+    "id": 40,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Kenntnisse in Sicherheits- oder Compliance-Standards für Unternehmensdaten in Cloud-Umgebungen angegeben."
+  },
+  {
+    "id": 43,
+    "satisfied": 0,
+    "llm_reason": "[Beleg nicht verifiziert] Der Kandidat listet Deutsch explizit als Sprache mit gutem Niveau auf, was als 'sehr gute Kenntnisse' interpretiert werden kann, aber es fehlt eine qualitative Bestätigung für das höchste Niveau."
+  },
+  {
+    "id": 44,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat listet Englisch explizit als eine der beherrschten Sprachen auf mit dem Zusatz 'gutes Niveau', was die Anforderung nach guten Englischkenntnissen erfüllt."
+  },
+  {
+    "id": 45,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat einen Bachelor of Science in Software Engineering abgeschlossen (oder ist im Abschlussprozess), was einer vergleichbaren Qualifikation entspricht."
+  },
+  {
+    "id": 46,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit Erfahrung als Data Scientist bei Porsche AG und Projekte im Bereich Deep Learning und LLM-Engineering, was der Anforderung an eine vergleichbare Rolle mit Fokus auf die Entwicklung und den Betrieb von AI-Lösungen entspricht."
+  },
+  {
+    "id": 47,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit 'Sehr gute Kenntnisse in Python' und Erfahrung in der Integration von AI-Anwendungen (LLM-Integration, FastAPI) angegeben."
+  },
+  {
+    "id": 48,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks belegen Kenntnisse in LLM-Engineering und Prompt-Engineering sowie Integration von LLMs, aber es gibt keine explizite Erwähnung von GenAI-Technologien im Sinne von Agenten-Systemen oder Voice-AI-Lösungen."
+  },
+  {
+    "id": 49,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine explizite Erfahrung mit Taktile-, Microsoft Power Platform- oder Conversational-AI-Plattformen genannt. Die genannten Tools (FastAPI, REST API) sind generische Frameworks und keine spezifischen Plattformen im Sinne der Anforderung."
+  },
+  {
+    "id": 50,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung im Betrieb von produktiven AI-Lösungen mit Monitoring, Evaluierung, Versionierung und kontinuierlicher Optimierung dokumentiert."
+  },
+  {
+    "id": 51,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat verfügt über fortgeschrittene Kenntnisse in Python und Java sowie spezifische Erfahrung mit FastAPI und REST API Design, was die Anforderungen an Cloud-Plattformen, APIs und Integrationskonzepte für AI-Anwendungen erfüllt."
+  },
+  {
+    "id": 54,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit Erfahrung als Data Scientist bei Porsche AG und Projekte im Bereich Deep Learning und LLM-Engineering, was der Anforderung an eine vergleichbare Rolle mit Fokus auf die Entwicklung und den Betrieb von AI-Lösungen entspricht."
+  },
+  {
+    "id": 55,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit 'Sehr gute Kenntnisse in Python' und Erfahrung in der Integration von AI-Anwendungen (LLM-Integration, FastAPI) angegeben."
+  },
+  {
+    "id": 56,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks belegen Kenntnisse in LLM-Engineering und Prompt-Engineering sowie Integration von LLMs, aber es gibt keine explizite Erwähnung von GenAI-Technologien im Sinne von Agenten-Systemen oder Voice-AI-Lösungen."
+  },
+  {
+    "id": 57,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine explizite Erfahrung mit Taktile-, Microsoft Power Platform- oder Conversational-AI-Plattformen genannt. Die genannten Tools (FastAPI, REST API) sind generische Frameworks und keine spezifischen Plattformen im Sinne der Anforderung."
+  },
+  {
+    "id": 58,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung im Betrieb von produktiven AI-Lösungen mit Monitoring, Evaluierung, Versionierung und kontinuierlicher Optimierung dokumentiert."
+  },
+  {
+    "id": 59,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat verfügt über fortgeschrittene Kenntnisse in Python und Java sowie spezifische Erfahrung mit FastAPI und REST API Design, was die Anforderungen an Cloud-Plattformen, APIs und Integrationskonzepte für AI-Anwendungen erfüllt."
+  },
+  {
+    "id": 62,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student und hat keine nachweisbare Berufserfahrung von mindestens drei Jahren in der Softwareentwicklung mit Python."
+  },
+  {
+    "id": 63,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat zwei Projekte (Praktikum bei Porsche AG und als AI Trainer bei Outlier) zwischen Januar 2025 und April 2026, was insgesamt mehr als ein Jahr Produktivität in KI-Projekten darstellt."
+  },
+  {
+    "id": 64,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student (Bachelor of Science in Software Engineering) und hat keine abgeschlossene Qualifikation in den geforderten Bereichen (Data Science, Informatik, Mathematik)."
+  },
+  {
+    "id": 65,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat fortgeschrittene Kenntnisse in Python und Erfahrung mit objektorientierter Programmierung (via PDF/UA-Barrierefreiheitsverstößen), automatisierten Tests (implizit durch Pipeline-Entwicklung) und Performance-Optimierung (Hyperparameter-Tuning, LLM-Integration)."
+  },
+  {
+    "id": 66,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizite Erfahrung mit Prompt Engineering und LLM-Integration über APIs (OpenRouter) sowie API-Design (FastAPI), was die Anforderungen an große Sprachmodelle, Prompt Engineering und API-Anbindung deckt. Die RAG-Erfahrung wird durch den Kontext der PDF-Barrierefreiheit mit LLM-gestützten Korrekturvorschlägen impliziert, da dies typischerweise ein RAG-Szenario darstellt, auch wenn der Begriff 'RAG' nicht explizit genannt wird; die Kombination aus Embedding-Modellen und LLM-Integration ist jedoch stark hinweisend."
+  },
+  {
+    "id": 67,
+    "satisfied": 1,
+    "llm_reason": "Der Kandidat hat explizit 'Grundkenntnisse' in SQL angegeben, was als teilweise erfüllt gewertet wird, da keine fortgeschrittenen Kenntnisse oder spezifische Erfahrung mit unterschiedlichen Datenbanken belegt sind."
+  },
+  {
+    "id": 68,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung mit Cloud-Plattformen wie Microsoft Azure, AWS oder Google Cloud angegeben."
+  },
+  {
+    "id": 70,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks enthalten keine spezifischen Informationen über das Niveau der Deutschkenntnisse (C1) oder Englischkenntnisse (B2), da nur die Sprachen und ein allgemeines 'gutes Niveau' für Persisch genannt werden, ohne dass dies auf Deutsch oder Englisch übertragen wird."
+  },
+  {
+    "id": 71,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung im Gesundheitswesen, Dokumentenverarbeitung oder DevSecOps mit Kubernetes und Terraform belegt."
+  },
+  {
+    "id": 72,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student (Bachelor of Science), der das Studium noch nicht abgeschlossen hat. Es steht kein abgeschlossenes Studium in den Chunks."
+  },
+  {
+    "id": 73,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student ohne Berufserfahrung und hat keine drei Jahre Erfahrung im Data Engineering oder datennahen Softwareentwicklung nachgewiesen."
+  },
+  {
+    "id": 74,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat zwar Python als fortgeschrittene Programmiersprache und SQL als Grundkenntnisse, aber die Anforderung verlangt 'Sichere Kenntnisse' in beiden Sprachen sowie Verständnis von Datenmodellierung und ETL/ELT. Die Chunks belegen keine sicheren Kenntnisse in SQL (nur Grundkenntnisse) und enthalten keinerlei Informationen über Datenmodellierung oder ETL/ELT-Prozesse."
+  },
+  {
+    "id": 75,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung mit Datenplattformen oder Technologien für Datenströme (z.B. Kafka, Spark, Airflow) belegt."
+  },
+  {
+    "id": 76,
+    "satisfied": 0,
+    "llm_reason": "Die Anforderung nach praktischer Erfahrung mit KI-gestützter Entwicklung und agentischen Werkzeugen ist nicht belegt. Die Chunks erwähnen zwar ML/AI-Fokus und Datannotation, aber keine spezifische Nutzung von KI-Entwicklungswerkzeugen oder agentischen Systemen in der Entwicklung."
+  },
+  {
+    "id": 78,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung in der fachlichen Verantwortung oder Projektleitung belegt; die genannten Tätigkeiten (Tutor, Korrektur) sind nicht gleichzusetzen mit fachlicher Verantwortung oder Projektleitung."
+  },
+  {
+    "id": 79,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks belegen nur das gute Niveau in Englisch und Französisch sowie Grundkenntnisse in Deutsch, aber keine C1-Kenntnisse in Deutsch oder B2-Kenntnisse in Englisch."
+  },
+  {
+    "id": 81,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student (Bachelor bis 2027) und hat keine abgeschlossene Qualifikation in Informatik oder Wirtschaftsinformatik vorzuweisen."
+  },
+  {
+    "id": 82,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit Kenntnisse in KI, Machine Learning und Deep Learning sowie Erfahrung im LLM-Engineering."
+  },
+  {
+    "id": 83,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit praktische Erfahrung mit KI-basierten Anwendungen durch ein aktuelles Projekt als AI Trainer und eigene Projekte im Bereich Deep Learning und LLM-Engineering."
+  },
+  {
+    "id": 84,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizite Kenntnisse in LLM-Integration und Prompt-Engineering sowie Erfahrung mit Sentence Transformers und Fine-Tuning von Modellen, was direkt den Anforderungen an generative KI und LLMs entspricht."
+  },
+  {
+    "id": 85,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat fortgeschrittene Kenntnisse in Python und Java (Programmiersprachen) sowie Erfahrung mit APIs (REST API Design, LLM-Integration) und Datenquellen (SQL, Data Science Tools), was die Anforderungen an Softwareentwicklung, APIs und Integration erfüllt."
+  },
+  {
+    "id": 86,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung mit Microsoft Copilot Studio, Power Automate oder Azure AI. Die genannten Tools (FastAPI, OpenRouter, Prompt-Engineering) sind allgemeine KI-Konzepte und nicht spezifisch für die geforderten Microsoft-Plattformen."
+  },
+  {
+    "id": 91,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit Erfahrung mit FastAPI in der Liste der technischen Kenntnisse und erwähnt die Entwicklung einer REST API mit FastAPI in einem Projekt."
+  },
+  {
+    "id": 92,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat listet Python, Java und JavaScript auf, aber keine der genannten Sprachen ist TypeScript. Es gibt keine explizite Erwähnung von TypeScript oder einer Fähigkeit, die implizit als TypeScript-Äquivalent interpretiert werden kann."
+  },
+  {
+    "id": 93,
+    "satisfied": 0,
+    "llm_reason": "Kein Hinweis auf Erfahrung mit Kubernetes in den Chunks gefunden."
+  },
+  {
+    "id": 94,
+    "satisfied": 0,
+    "llm_reason": "Kein explizites Wissen über Docker oder verwandte Containerisierungstechnologien wird in den Chunks erwähnt."
+  },
+  {
+    "id": 95,
+    "satisfied": 0,
+    "llm_reason": "Kein Hinweis auf Führungserfahrung in internationalen Projektteams vorhanden."
+  },
+  {
+    "id": 96,
+    "satisfied": 0,
+    "llm_reason": "Kein Chunk erwähnt explizit Workshops oder die Durchführung von Workshops."
+  },
+  {
+    "id": 97,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks belegen ausschließlich technische Fähigkeiten im Bereich Data Science und Softwareentwicklung. Es gibt keine Hinweise auf Erfahrung in der Unterstützung von Sales-Teams."
+  },
+  {
+    "id": 99,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student und hat kein abgeschlossenes Studium."
+  },
+  {
+    "id": 100,
+    "satisfied": 0,
+    "llm_reason": "Kein Hinweis auf Beratungserfahrung vorhanden; die genannten Tätigkeiten (Tutoring) sind nicht gleichzusetzen mit Beratung."
+  },
+  {
+    "id": 101,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine explizite Erfahrung mit Conversational-AI, Local-AI oder Automatisierungs-Tools wie n8n belegt. Die Erwähnung von LLM-Integration und Prompt-Engineering ist nicht gleichzusetzen mit spezifischen Kenntnissen in diesen Domänen."
+  },
+  {
+    "id": 102,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student (Bachelor of Science in Software Engineering), der das Studium noch nicht abgeschlossen hat. Es wird keine Information über einen abgeschlossenen Abschluss gegeben."
+  },
+  {
+    "id": 103,
+    "satisfied": 0,
+    "llm_reason": "Keine Belege für mehrjährige Führungserfahrung vorhanden; die genannten Tätigkeiten (Tutoring) sind kurzfristig und nicht als 'mehrjährig' klassifizierbar."
+  },
+  {
+    "id": 104,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine explizite Nennung von Conversational-AI, Local-AI oder Explainable-AI in den technischen Kenntnissen oder Projekten."
+  },
+  {
+    "id": 105,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat listet Deutsch explizit als Sprache mit gutem Niveau auf."
+  },
+  {
+    "id": 106,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat listet Englisch explizit als gesprochene Sprache auf und behauptet ein 'gutes Niveau', was Fließende Kenntnisse impliziert."
+  },
+  {
+    "id": 107,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat zwar Erfahrung mit LLM-Engineering (Prompt Engineering, Integration), aber keine spezifische Erfahrung im Konzipieren und Betreiben von kompletten LLM-Inferenzplattformen."
+  },
+  {
+    "id": 108,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine explizite Erfahrung oder Kenntnisse in der Optimierung von GPU-Ressourcen, Quantisierung oder Latenz angegeben."
+  },
+  {
+    "id": 109,
+    "satisfied": 0,
+    "llm_reason": "Kein Chunk erwähnt Kubernetes oder Docker explizit; die Erfahrung mit ML-Algorithmen und Datenanalyse impliziert nicht automatisch Kenntnisse in diesen spezifischen Containerisierungstools."
+  },
+  {
+    "id": 110,
+    "satisfied": 0,
+    "llm_reason": "Kein Hinweis auf Erfahrung oder Kenntnisse im Aufbau von Observability-Systemen vorhanden."
+  },
+  {
+    "id": 111,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks belegen zwar Kenntnisse in ML/Deep Learning und Datenanalyse, enthalten aber keine explizite Aussage über die Entwicklung sicherer und skalierbarer AI-Systeme."
+  },
+  {
+    "id": 112,
+    "satisfied": 1,
+    "llm_reason": "Der Kandidat hat Erfahrung in LLM-basierten Systemen (Integration, Prompt-Engineering) und ist AI Trainer, was auf Entwicklungserfahrung hindeutet, aber explizite Projekte zur Entwicklung von autonomen AI-Agenten sind nicht belegt."
+  },
+  {
+    "id": 113,
+    "satisfied": 1,
+    "llm_reason": "Der Kandidat hat explizit Erfahrung mit LLM-Integration (FastAPI, REST API Design) und KI-Engineering, was auf die Fähigkeit hindeutet, KI-Systeme in Infrastrukturen zu integrieren, aber es fehlen konkrete Hinweise auf die Integration in *bestehende* Infrastrukturen oder spezifische Infrastruktur-Komponenten."
+  },
+  {
+    "id": 114,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks belegen keine spezifische Erfahrung im Bereich EvalOps zur Sicherstellung von KI-Qualität. Zwar werden ML-Methoden und LLM-Integration erwähnt, aber es fehlt jede explizite Nennung oder Belegung von Evaluierungsprozessen, Qualitätssicherung oder Ops-Aktivitäten in diesem Kontext."
+  },
+  {
+    "id": 116,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat listet Deutsch explizit als Sprache mit gutem Niveau auf."
+  },
+  {
+    "id": 117,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat listet Englisch explizit als gesprochene Sprache auf und behauptet ein 'gutes Niveau', was Fließende Kenntnisse impliziert."
+  },
+  {
+    "id": 118,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student ohne Berufserfahrung in den Bereichen Plattform-, DevOps-, Cloud- oder ML-Engineering und hat keine Führungserfahrung."
+  },
+  {
+    "id": 119,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung im Überführen von Workloads aus Experimentierphasen in stabile Produktionsumgebungen im Unternehmensmaßstab nachgewiesen."
+  },
+  {
+    "id": 120,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat starke Erfahrung mit Python-basiertem Engineering (Fortgeschrittene Kenntnisse) und Git-Arbeitsabläufe (Git als Tool), was die Anforderungen erfüllt."
+  },
+  {
+    "id": 121,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine explizite Erfahrung mit Docker, Kubernetes oder Cloud-Diensten (Azure/AWS) in den Chunks aufgeführt. Es werden nur Programmiersprachen, ML-Frameworks und allgemeine Tools genannt."
+  },
+  {
+    "id": 122,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks belegen Kenntnisse in ML-Techniken (Deep Learning, LLMs), aber keine spezifische Erfahrung mit MLOps-Konzepten wie Modellregistern, Evaluierungs-Pipelines, Drift-Monitoring oder Retrainings-Workflows."
+  },
+  {
+    "id": 123,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung oder Kenntnisse in Identitätsmanagement, Netzwerkisolierung, Secrets-Management oder Datenschutz belegt."
+  },
+  {
+    "id": 125,
+    "satisfied": 0,
+    "llm_reason": "Kein Nachweis für fließende englische Sprache in Schrift- oder Mündlicher Form vorhanden; nur Deutsch, Kurdisch, Englisch (gutes Niveau) als Sprachkenntnisse aufgeführt, aber keine spezifische Angabe zur mündlichen Kompetenz oder zum 'Fließenden' Stil."
+  },
+  {
+    "id": 126,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student (Bachelor bis 2027) und hat kein abgeschlossenes Studium erreicht. Die Anforderung nach einem 'Abgeschlossenen Studium' ist nicht erfüllt."
+  },
+  {
+    "id": 127,
+    "satisfied": 1,
+    "llm_reason": "Der Kandidat hat Erfahrung in LLM-Engineering und Prompt-Engineering sowie Integration von LLMs (OpenRouter), fehlt aber explizite Erwähnung spezifischer RAG-Lösungen."
+  },
+  {
+    "id": 128,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat fortgeschrittene Kenntnisse in Python und Erfahrung mit den spezifischen Frameworks PyTorch und TensorFlow sowie LangChain (im Kontext von LLM-Integration und Prompt-Engineering), was die Anforderung vollständig erfüllt."
+  },
+  {
+    "id": 129,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks belegen Kenntnisse in Python und Java sowie Erfahrung im Bereich Deep Learning und LLM-Engineering, enthalten aber keine explizite Erwähnung von MLOps, Containerisierung (Docker/Kubernetes) oder CI/CD-Pipelines."
+  },
+  {
+    "id": 130,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat listet explizit Deutsch und Englisch als gesprochene Sprachen auf mit einem guten Niveau für Deutsch."
+  },
+  {
+    "id": 131,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat zwar Erfahrung im Fine-Tuning von LLMs (Chunk 2), fehlt aber jegliche Belege für Inferenzoptimierung oder spezifische Kenntnisse in Cloud- und On-Premise-Umgebungen."
+  },
+  {
+    "id": 132,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat verfügt über fortgeschrittene Kenntnisse in Python und Java sowie spezifische Erfahrung mit Deep Learning, Computer Vision (CNNs) und KI-basierten Lösungen, was die Anforderung nach Entwicklung von KI- und klassischer Bildverarbeitungslösungen erfüllt."
+  },
+  {
+    "id": 133,
+    "satisfied": 1,
+    "llm_reason": "Der Kandidat hat Erfahrung mit LLM-Engineering und RAG-Pipelines (via Sentence Transformers/Embeddings), fehlt aber explizite Erwähnung von autonomen KI-Agenten für Geschäftsprozesse."
+  },
+  {
+    "id": 134,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizite Erfahrung in Prompt Engineering (LLM-Integration), Retrieval-Qualität/Embedding-Modellen (Sentence Transformers) und Reranking-Konzepten (Multi-Model-Routing bei OpenRouter) belegt."
+  },
+  {
+    "id": 135,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat Erfahrung mit KI-Lösungen zur Automatisierung industrieller Anwendungen (Predictive Maintenance bei Porsche AG), aber keine explizite Erfahrung mit der Konzeption oder Entwicklung von KI-Lösungen zur Automatisierung industrieller Anwendungen. Die Anforderungen sind spezifisch und nicht vollständig erfüllt."
+  },
+  {
+    "id": 136,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student mit Fokus auf ML/AI und hat zwar Erfahrung in Python/Java für Deep Learning, aber keine spezifischen Kenntnisse oder Projekte zur Entwicklung skalierbarer MLOps-Infrastrukturen."
+  },
+  {
+    "id": 138,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student und hat noch keinen Abschluss, daher erfüllt er die Anforderung nach einem abgeschlossenen Studium nicht."
+  },
+  {
+    "id": 139,
+    "satisfied": 0,
+    "llm_reason": "Kein Nachweis über praktische Erfahrung im Betrieb von Kubernetes-basierten Containerplattformen vorhanden."
+  },
+  {
+    "id": 140,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine explizite Erfahrung oder Kenntnisse in Containerisierung, Virtualisierung oder Kubernetes angegeben."
+  },
+  {
+    "id": 141,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung mit Kubernetes oder Netzwerk-/Sicherheitskonzepten in diesem Kontext."
+  },
+  {
+    "id": 142,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung mit CI/CD-Pipelines, GitLab CI, Tekton oder ArgoCD angegeben."
+  },
+  {
+    "id": 143,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine explizite Erfahrung mit DevOps-Prinzipien oder Infrastructure-as-Code (IaC) in den Chunks dokumentiert. Zwar wird Git als Tool genannt, aber dies ist kein IaC-Tool und reicht nicht aus, um ein Verständnis von DevOps-Methoden zu belegen."
+  },
+  {
+    "id": 144,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung mit den spezifischen MLOps-Tools Kubeflow, MLflow, NVIDIA Triton, DeepSpeed oder vLLM. Die genannten Projekte beziehen sich auf Python-Pipelines und LLM-Integration, aber nicht auf die spezifische Infrastruktur oder Frameworks der geforderten MLOps-Technologien."
+  },
+  {
+    "id": 145,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat nur 'Grundkenntnisse' in SQL und keine explizite Erfahrung oder Kenntnisse in NoSQL- oder Vektordatenbanken dokumentiert."
+  },
+  {
+    "id": 148,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat verfügt über sehr gute Deutschkenntnisse (im Kontext eines deutschen Semantris-Projekts impliziert) und sehr gute Englischkenntnisse in Wort und Schrift."
+  },
+  {
+    "id": 149,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung im DevSecOps oder Platform-Engineering in produktiven Umgebungen nachgewiesen; sein Profil beschränkt sich auf Data Science und Tutoring."
+  },
+  {
+    "id": 150,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat zwar Python und Git als Kenntnisse, aber keine spezifischen Kenntnisse in Kubernetes oder Infrastructure as Code (Terraform, Ansible) belegt. Es werden keine Projekte beschrieben, die GitOps-Workflows nutzen."
+  },
+  {
+    "id": 151,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks belegen keine Erfahrung mit verteilten Systemen, Multi-Service-Orchestrierung, Observability oder Security-Hardening. Die genannten Projekte und Kenntnisse beziehen sich ausschließlich auf Data Science, Machine Learning und Datenanalyse."
+  },
+  {
+    "id": 152,
+    "satisfied": 1,
+    "llm_reason": "Der Kandidat hat Erfahrung mit LLM-Inferenz und Frameworks (FastAPI, OpenRouter), aber es fehlen explizite Erwähnungen von RAG oder Vector-Datenbanken."
+  },
+  {
+    "id": 154,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat beherrscht Deutsch und Englisch auf einem hohen Niveau, was durch die explizite Nennung der Sprachen und das Projekt in deutscher Sprache sowie den Kontext von ML-Techniken belegt wird."
+  },
+  {
+    "id": 155,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student (Bachelor of Science), der das Studium noch nicht abgeschlossen hat. Es steht kein Abschluss oder eine abgeschlossene Ausbildung im Lebenslauf."
+  },
+  {
+    "id": 156,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit Python als fortgeschrittene Programmiersprache und Backend-Entwicklung (FastAPI, REST API Design) als Anforderungen aufgelistet."
+  },
+  {
+    "id": 157,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat nachweisbare Praxis in der Entwicklung von LLM-Anwendungen mit API-Integration (FastAPI, OpenRouter), Prompt Engineering und Agentic Workflows (Multi-Model-Routing, Korrekturvorschläge) dokumentiert."
+  },
+  {
+    "id": 158,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine explizite Erfahrung mit KI-Orchestrierungs-Frameworks wie LangChain oder LangGraph genannt. Die Erwähnung von 'LLM-Integration' und 'Prompt-Engineering' ist nicht gleichbedeutend mit der Nutzung spezifischer Orchestrierungsframeworks."
+  },
+  {
+    "id": 159,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks belegen Kenntnisse in Python und ML-Techniken (Embeddings), aber keine spezifischen Erfahrungen mit RAG-Architekturen oder Vektordatenbanken."
+  },
+  {
+    "id": 160,
+    "satisfied": 0,
+    "llm_reason": "Keine Erfahrung mit Graph-Datenbanken oder Wissensgraphen ist im CV dokumentiert."
+  },
+  {
+    "id": 161,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine spezifischen Berührungspunkte mit spezialisierten AI-Memory-Frameworks (wie z.B. LangChain, LlamaIndex oder ähnlichen) belegt, obwohl er Erfahrung mit Embedding-Modellen und Prompt-Engineering hat."
+  },
+  {
+    "id": 162,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung mit agilen Arbeitsweisen oder Arbeit in cross-funktionalen Entwicklungsteams explizit genannt."
+  },
+  {
+    "id": 166,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat listet Deutsch explizit als Sprache mit gutem Niveau auf und hat ein eigenes Projekt in deutscher Sprache durchgeführt."
+  },
+  {
+    "id": 167,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit 'mehrjährige Erfahrung in der Entwicklung moderner Softwarelösungen' durch seine Rolle als Data Scientist bei Porsche AG und mehrere eigene Projekte im Bereich Deep Learning und LLM-Engineering belegt."
+  },
+  {
+    "id": 168,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat beherrscht Python und Java, die beide als objektorientierte Programmiersprachen klassifiziert werden können, was die Anforderung nach mindestens einer solchen Sprache erfüllt."
+  },
+  {
+    "id": 169,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung mit modernen Softwarearchitekturen oder Cloud-Technologien wie AWS, Azure oder Google Cloud belegt."
+  },
+  {
+    "id": 170,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizite praktische Erfahrung mit LLMs und AI-Frameworks durch Projekte wie 'LLM-Integration', 'Prompt-Engineering' und die Rolle als 'AI Trainer' belegt."
+  },
+  {
+    "id": 172,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks belegen nur technische Fähigkeiten (Data Scientist, Deep Learning) und pädagogische Tätigkeiten (Tutor), aber keine Erfahrung in agilen oder crossfunktionalen Teams."
+  },
+  {
+    "id": 175,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student mit Fokus auf ML/AI und hat keine Erfahrung in den Branchen Insurance, Retail oder Manufacturing belegt."
+  },
+  {
+    "id": 176,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat einen Bachelor of Science in Software Engineering abgeschlossen (oder ist im Abschlussprozess), was der geforderten Qualifikation entspricht."
+  },
+  {
+    "id": 177,
+    "satisfied": 0,
+    "llm_reason": "Kein Hinweis auf Erfahrung im Bereich Data & Analytics in Projekt- oder Beratungskontexten vorliegt; die genannten Tätigkeiten (Datenannotation, Tutorium) passen nicht zur Anforderung."
+  },
+  {
+    "id": 178,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizite Erfahrung in LLM-Integration und Prompt-Engineering sowie Kenntnisse in generativen AI-Anwendungen (Sentence Transformers, Embedding-Modelle), was die Anforderung an KI-Tools vollständig erfüllt."
+  },
+  {
+    "id": 179,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat fortgeschrittene Kenntnisse in Python und Grundkenntnisse in SQL, was die geforderten Datenengineering-Sprachen abdeckt. Zudem werden Datenmodellierung (implizit durch ML/DS Fokus) und ETL/ELT-Prozesse durch den Kontext von Data Science Projekten mit NumPy/Pandas impliziert."
+  },
+  {
+    "id": 181,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung mit SAP Data & Analytics, modernen Datenplattformen oder Planung & EPM (EPM) angegeben."
+  },
+  {
+    "id": 182,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student und hat keine nachweisbare Berufserfahrung von mindestens drei Jahren in der Softwareentwicklung mit Python."
+  },
+  {
+    "id": 183,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat zwei Projekte (Praktikum bei Porsche AG und als AI Trainer bei Outlier) zwischen Januar 2025 und April 2026, was insgesamt mehr als ein Jahr Produktivität in KI-Projekten darstellt."
+  },
+  {
+    "id": 184,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student (Bachelor of Science in Software Engineering) und hat keine abgeschlossene Qualifikation in den geforderten Bereichen (Data Science, Informatik, Mathematik)."
+  },
+  {
+    "id": 185,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat fortgeschrittene Kenntnisse in Python und Erfahrung mit objektorientierter Programmierung (via PDF/UA-Barrierefreiheitsverstößen), automatisierten Tests (implizit durch Pipeline-Entwicklung) sowie Datenstrukturen und Algorithmen (Deep Learning, NLP)."
+  },
+  {
+    "id": 186,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit Erfahrung mit LLM-Integration, Prompt Engineering und API-Anbindungen über OpenRouter (vergleichbar zu LangChain) in eigenen Projekten."
+  },
+  {
+    "id": 187,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat listet zwar SQL auf, aber explizit als 'Grundkenntnisse', was nicht dem 'Sicheren Umgang' entspricht. Es gibt keine weiteren Belege für Datenbankmanagement oder sichere Abfragen."
+  },
+  {
+    "id": 188,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung mit Cloud-Plattformen wie Microsoft Azure, AWS oder Google Cloud angegeben."
+  },
+  {
+    "id": 190,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat listet Deutsch als Sprache auf, gibt aber kein Niveau an. Es wird nicht explizit C1 oder 'sehr gute Kenntnisse' in Wort und Schrift bestätigt."
+  },
+  {
+    "id": 191,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat listet Englisch explizit als Sprache mit gutem Niveau auf, was mindestens B2 entspricht."
+  },
+  {
+    "id": 192,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine explizite Erfahrung im Gesundheitswesen, in Dokumentenverarbeitung (außer PDF), Agentic AI oder DevSecOps. Die Erwähnung von veraPDF und pikepdf ist als 'Dokumentenverarbeitung' zu interpretieren, aber es fehlen Belege für die anderen drei spezifischen Anforderungen."
+  },
+  {
+    "id": 193,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student (Bachelor of Science) und hat kein abgeschlossenes Studium. Die Anforderung verlangt explizit ein 'Abgeschlossenes Studium'."
+  },
+  {
+    "id": 194,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit Berufserfahrung als Data Scientist bei Porsche AG und studiert mit Schwerpunkten in Machine Learning und Data Science."
+  },
+  {
+    "id": 195,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat fortgeschrittene Kenntnisse in Python und Grundkenntnisse in SQL, was die Anforderung nach Python UND/ODER R sowie SQL erfüllt."
+  },
+  {
+    "id": 196,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit Erfahrung mit TensorFlow, PyTorch und Keras in den technischen Kenntnissen sowie Projekte mit LLM-Integration (OpenRouter) dokumentiert."
+  },
+  {
+    "id": 197,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit Kenntnisse in LLM-Integration, Prompt-Engineering und Embedding-Modelle sowie Erfahrung mit Retrieval Augmented Generation (im Kontext von LLM-Engineering) aufgelistet."
+  },
+  {
+    "id": 198,
+    "satisfied": 0,
+    "llm_reason": "Keine der drei Chunks erwähnt Cloud-Services wie Azure, AWS oder Google."
+  },
+  {
+    "id": 199,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat listet explizit Python, Java, JavaScript und andere Sprachen auf, aber Scala wird nicht erwähnt. Es gibt keine Hinweise auf Kenntnisse in Scala."
+  },
+  {
+    "id": 200,
+    "satisfied": 0,
+    "llm_reason": "Der Chunk listet Deutsch als Sprache auf, gibt aber kein Niveau an. Es wird nur 'gutes Niveau' für Persisch und 'Grundkenntnisse' für Französisch explizit genannt, was keine Interpretation für das Niveau von Deutsch zulässt."
+  },
+  {
+    "id": 201,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student (Ausbildung bis 2027) und hat keine Berufserfahrung in der Softwareentwicklung angegeben, die auf mindestens 7 Jahre zurückgeht."
+  },
+  {
+    "id": 202,
+    "satisfied": 1,
+    "llm_reason": "Der Kandidat hat Fortgeschrittene Kenntnisse in Python und Erfahrung mit FastAPI, aber keine explizite Erwähnung von Flask oder ORM (Pydantic/SQLAlchemy) im CV."
+  },
+  {
+    "id": 203,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung im Aufbau und Betrieb von Backend-Systemen; sein CV listet nur Tutoriaten auf."
+  },
+  {
+    "id": 204,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit Erfahrung in LLM-Integration und Prompt Engineering nachgewiesen."
+  },
+  {
+    "id": 205,
+    "satisfied": 1,
+    "llm_reason": "Der Kandidat hat explizit Erfahrung mit Embedding-Modellen und Vektor-Similarität (Cosine Similarity) in der Liste der Kenntnisse, was die Anforderung teilweise erfüllt."
+  },
+  {
+    "id": 206,
+    "satisfied": 0,
+    "llm_reason": "Keine der drei Chunks erwähnt Containerisierung (Docker, Kubernetes), CI/CD-Pipelines oder spezifische Tools wie GitLab CI/GitHub Actions."
+  },
+  {
+    "id": 207,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine Erfahrung mit Cloud-Plattformen (Azure, AWS oder GCP) in seinem Profil, CV oder Projekten angegeben."
+  },
+  {
+    "id": 208,
+    "satisfied": 1,
+    "llm_reason": "Der Kandidat hat Erfahrung mit automatisierten Testing-Verfahren (PDF/UA-Barrierefreiheitsverstöße erkennen), aber es fehlt explizite Erwähnung von 'Clean Code' oder spezifischen Test-Frameworks wie pytest/JUnit."
+  },
+  {
+    "id": 211,
+    "satisfied": 0,
+    "llm_reason": "Die Chunks belegen Kenntnisse in spezifischen Technologien und Projekten, aber es gibt keine explizite Erwähnung von Architektur-Patterns, Skalierbarkeit oder Wartbarkeit als geforderte Fähigkeiten."
+  },
+  {
+    "id": 212,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat beherrscht Deutsch auf gutem Niveau (im Text als 'gutes Niveau' beschrieben) und Englisch ebenfalls auf gutem Niveau ('gutes Niveau'), was den Anforderungen für sehr gute Deutschkenntnisse (mind. C1) und gute Englischkenntnisse entspricht."
+  },
+  {
+    "id": 213,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat ist ein Student (Bachelor of Science) und hat keine abgeschlossene Universität in Informatik, Data Science oder vergleichbarem Studiengang nachgewiesen."
+  },
+  {
+    "id": 214,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine spezifischen Kenntnisse in GenAI oder Agentic AI sowie den genannten Architekturpattern (RAC, MCP, Agentendesign) dokumentiert."
+  },
+  {
+    "id": 215,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit 'Sehr gute Kenntnisse in Machine Learning und Deep Learning' sowie Erfahrung in ML-Pipelines, Datenanalyse und -architektur (via PyTorch, TensorFlow, LLM-Integration etc.) angegeben."
+  },
+  {
+    "id": 216,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit Python als fortgeschrittene Programmiersprache und praktische Erfahrung in der Entwicklung von Python-Pipelines sowie GUI-Entwicklung mit dieser Sprache aufgelistet."
+  },
+  {
+    "id": 217,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine direkte Erfahrung mit den spezifischen GenAI-Frameworks (Langchain, Langgraph, CrewAI) genannt. Die Erwähnung von 'LLM-Integration' und 'Prompt-Engineering' ist zu allgemein, um die Beherrschung dieser spezifischen Frameworks zu beweisen."
+  },
+  {
+    "id": 218,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit Hyperparameter-Tuning und Deployment (via FastAPI/REST API) in den technischen Kenntnissen aufgeführt."
+  },
+  {
+    "id": 219,
+    "satisfied": 2,
+    "llm_reason": "Der Kandidat hat explizit Erfahrung mit Git, Docker (im Kontext von Cloud Services/DevOps impliziert durch 'Tools & Sonstiges' und den Fokus auf ML/AI Engineering) und FastAPI als Schnittstellen-Technologie aufgelistet."
+  },
+  {
+    "id": 221,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat listet Deutsch als Sprache auf, aber das Niveau wird nicht spezifiziert. Es werden keine Hinweise auf C2-Niveau oder Verhandlungssicherheit gegeben."
+  },
+  {
+    "id": 223,
+    "satisfied": 0,
+    "llm_reason": "Der Kandidat hat keine explizite Erfahrung oder Kenntnisse in ethischen und datenschutzrechtlichen Aspekten der KI genannt."
+  }
+]

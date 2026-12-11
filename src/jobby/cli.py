@@ -5,6 +5,7 @@ from jobby.matching.check import check_requirement
 from jobby.matching.extraction import extract_requirements
 from jobby.matching.score import compute_score
 from jobby.models import Job
+from jobby.rag.store import reset_collection, load_profile_chunks, index_chunks, count_chunks
 from jobby.sources.arbeitsagentur import search, fetch_details
 from jobby.storage.db import (
     init_db,
@@ -12,7 +13,8 @@ from jobby.storage.db import (
     job_exists,
     get_jobs_by_status,
     exist_requirements,
-    save_requirements, get_requirements, update_requirement, update_job, _connect
+    save_requirements, get_requirements, update_requirement, update_job, _connect,
+    backup_db, reset_match_results,
 )
 
 
@@ -65,3 +67,42 @@ def match_new_jobs():
             print(e, "Oops")
 
     print(f"{job_count} Jobs gemacht, {len(jobs) - job_count} Fehler")
+
+def switch_cv() -> None:
+    # 1. Load and chunk the new CV first, so an empty/broken profile folder stops us before anything is deleted
+    chunks = load_profile_chunks()
+    if not chunks:
+        print(f"Keine Chunks aus {settings.profile_dir} erzeugt. Abbruch, nichts wurde geändert.")
+        return
+
+    sources = sorted({chunk.source for chunk in chunks})
+    print(f"Profilordner: {settings.profile_dir}")
+    for source in sources:
+        print(f"  - {source}")
+    print(f"{len(chunks)} Chunks werden indexiert.")
+
+    # 2. Confirmation
+    answer = input("This deletes all match results. Continue? [y/N] ").strip().lower()
+    if answer not in {"y", "yes", "j", "ja"}:
+        print("Abgebrochen, nichts wurde geändert.")
+        return
+
+    # 3. Backup
+    backup_path = backup_db()
+    print(f"Backup erstellt: {backup_path}")
+
+    # 4. Reset match results (jobs and requirements stay)
+    result = reset_match_results()
+
+    # 5. Rebuild the vector index from the new CV
+    reset_collection()
+    index_chunks(chunks)
+    indexed = count_chunks()
+    if indexed != len(chunks):
+        print(f"Warnung: {len(chunks)} Chunks erzeugt, aber {indexed} in Qdrant")
+
+    # 6. Summary
+    print(f"Chunks indexiert:       {indexed}")
+    print(f"Requirements reset:     {result.requirements_reset}")
+    print(f"Jobs reset:             {result.jobs_reset}")
+    print("Jetzt match_new_jobs() ausführen, um die Jobs gegen den neuen Lebenslauf zu matchen.")

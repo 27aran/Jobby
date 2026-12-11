@@ -2,8 +2,10 @@ import datetime
 import sqlite3
 
 import json
+from pathlib import Path
+
 from jobby.config import settings
-from jobby.models import StoredRequirement, Job
+from jobby.models import StoredRequirement, Job, ResetResult
 
 def _connect():
     settings.db_path.parent.mkdir(parents=True, exist_ok=True)  # data/ anlegen, falls er fehlt
@@ -165,15 +167,66 @@ def get_jobs_by_status(status: str) -> list[Job]:
 
 def update_requirement(req: StoredRequirement):
     conn = _connect()
-    conn.execute("UPDATE requirements SET satisfied = ?, llm_reason = ?, evidence_chunks = ? WHERE id = ?", (req.satisfied, req.llm_reason, json.dumps(req.evidence_chunks), req.id))
+    cursor = conn.execute("UPDATE requirements SET satisfied = ?, llm_reason = ?, evidence_chunks = ? WHERE id = ?", (req.satisfied, req.llm_reason, json.dumps(req.evidence_chunks), req.id))
+    if cursor.rowcount != 1:
+        conn.close()
+        raise ValueError(f"Requirement {req.id} nicht gefunden ({cursor.rowcount} Zeilen betroffen)")
     conn.commit()
     conn.close()
 
 def update_job(job_id: str, status: str, score: float):
     conn = _connect()
-    conn.execute("UPDATE jobs SET status = ?, match_score = ? WHERE id = ?", (status, score, job_id))
+    cursor = conn.execute("UPDATE jobs SET status = ?, match_score = ? WHERE id = ?", (status, score, job_id))
+    if cursor.rowcount != 1:
+        conn.close()
+        raise ValueError(f"Job {job_id} nicht gefunden ({cursor.rowcount} Zeilen betroffen)")
     conn.commit()
     conn.close()
+
+# Copies the database to data/backups/jobby_<timestamp>.db and returns the backup path
+def backup_db() -> Path:
+    backup_dir = settings.db_path.parent / "backups"
+    backup_dir.mkdir(parents=True, exist_ok=True)
+    timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    backup_path = backup_dir / f"{settings.db_path.stem}_{timestamp}.db"
+
+    source = _connect()
+    target = sqlite3.connect(backup_path)
+    source.backup(target)
+    target.close()
+    source.close()
+    return backup_path
+
+# Deletes all match results (requirements judgments, scores, matched status), keeps jobs and requirements
+def reset_match_results() -> ResetResult:
+    conn = _connect()
+    try:
+        req_cursor = conn.execute(
+            """UPDATE requirements
+               SET satisfied = NULL, llm_reason = NULL, evidence_chunks = NULL
+               WHERE satisfied IS NOT NULL OR llm_reason IS NOT NULL OR evidence_chunks IS NOT NULL"""
+        )
+        job_cursor = conn.execute(
+            """UPDATE Jobs
+               SET match_score = NULL,
+                   status = CASE WHEN status = 'matched' THEN 'new' ELSE status END
+               WHERE match_score IS NOT NULL OR status = 'matched'"""
+        )
+
+        result = ResetResult(requirements_reset=req_cursor.rowcount, jobs_reset=job_cursor.rowcount)
+
+        remaining_matched = conn.execute("SELECT COUNT(*) FROM Jobs WHERE status = 'matched'").fetchone()[0]
+        if remaining_matched != 0:
+            raise RuntimeError(f"{remaining_matched} Jobs stehen nach dem Reset noch auf 'matched'")
+
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+    return result
 
 # Sorts jobs descending by score and return jobs
 def get_sorted_jobs():
