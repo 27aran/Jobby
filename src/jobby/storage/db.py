@@ -47,6 +47,11 @@ def init_db():
         )"""
     )
 
+    # Migration: bookmark column for the frontend ("Gemerkt"), added to databases created before it existed
+    job_columns = {row[1] for row in conn.execute("PRAGMA table_info(Jobs)").fetchall()}
+    if "saved" not in job_columns:
+        conn.execute("ALTER TABLE Jobs ADD COLUMN saved INTEGER NOT NULL DEFAULT 0")
+
     conn.commit()
     conn.close()
 
@@ -234,3 +239,90 @@ def get_sorted_jobs():
     mini_table = conn.execute("SELECT match_score, titel, unternehmen, id FROM Jobs WHERE match_score IS NOT NULL ORDER BY match_score DESC").fetchall()
     conn.close()
     return mini_table
+
+# ---------- Read models for the web frontend ----------
+
+_JOB_COLUMNS = "id, titel, unternehmen, ort, plz, datum, url, home_office, status, gefunden_am, match_score, saved"
+
+
+def _job_row_to_dict(row) -> dict:
+    job_id, titel, unternehmen, ort, plz, datum, url, home_office, status, gefunden_am, match_score, saved = row
+    return {
+        "id": job_id,
+        "titel": titel,
+        "unternehmen": unternehmen,
+        "ort": ort,
+        "plz": plz,
+        "datum": datum,
+        "url": url,
+        "home_office": None if home_office is None else home_office == 1,
+        "status": status,
+        "gefunden_am": gefunden_am,
+        "match_score": match_score,
+        "saved": saved == 1,
+    }
+
+
+def list_jobs() -> list[dict]:
+    """All jobs with a compact requirement summary, best match first, unmatched jobs last."""
+    conn = _connect()
+    job_rows = conn.execute(
+        f"""SELECT {_JOB_COLUMNS} FROM Jobs
+            ORDER BY match_score IS NULL, match_score DESC, datum DESC"""
+    ).fetchall()
+    req_rows = conn.execute(
+        "SELECT job_id, category, importance, satisfied FROM requirements ORDER BY id"
+    ).fetchall()
+    conn.close()
+
+    summaries: dict[str, list[dict]] = {}
+    for job_id, category, importance, satisfied in req_rows:
+        summaries.setdefault(job_id, []).append(
+            {"category": category, "importance": importance, "satisfied": satisfied}
+        )
+
+    jobs = []
+    for row in job_rows:
+        job = _job_row_to_dict(row)
+        job["requirements"] = summaries.get(job["id"], [])
+        jobs.append(job)
+    return jobs
+
+
+def get_job(job_id: str) -> dict | None:
+    conn = _connect()
+    row = conn.execute(f"SELECT {_JOB_COLUMNS}, beschreibung FROM Jobs WHERE id = ?", (job_id,)).fetchone()
+    conn.close()
+    if row is None:
+        return None
+    job = _job_row_to_dict(row[:-1])
+    job["beschreibung"] = row[-1]
+    return job
+
+
+def set_saved(job_id: str, saved: bool) -> None:
+    conn = _connect()
+    cursor = conn.execute("UPDATE Jobs SET saved = ? WHERE id = ?", (1 if saved else 0, job_id))
+    if cursor.rowcount != 1:
+        conn.close()
+        raise ValueError(f"Job {job_id} nicht gefunden ({cursor.rowcount} Zeilen betroffen)")
+    conn.commit()
+    conn.close()
+
+
+def get_counts() -> dict:
+    conn = _connect()
+    jobs_total, jobs_matched = conn.execute(
+        "SELECT COUNT(*), COALESCE(SUM(status = 'matched'), 0) FROM Jobs"
+    ).fetchone()
+    reqs_total, reqs_judged = conn.execute(
+        "SELECT COUNT(*), COALESCE(SUM(satisfied IS NOT NULL), 0) FROM requirements"
+    ).fetchone()
+    conn.close()
+    return {
+        "jobs_total": jobs_total,
+        "jobs_matched": jobs_matched,
+        "jobs_unmatched": jobs_total - jobs_matched,
+        "requirements_total": reqs_total,
+        "requirements_judged": reqs_judged,
+    }

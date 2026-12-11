@@ -60,3 +60,39 @@ def index_chunks(chunks: list[Chunk]):
         collection_name=COLLECTION_NAME,
         points=points,
     )
+
+def get_chunks_by_ids(ids: list[str]) -> dict[str, Chunk]:
+    """Evidence lookup for the frontend. Ids from an earlier CV may no longer exist and are skipped."""
+    if not ids:
+        return {}
+    points = get_client().retrieve(collection_name=COLLECTION_NAME, ids=ids, with_payload=True)
+    return {
+        str(point.id): Chunk(
+            text=point.payload["text"],
+            source=point.payload["source"],
+            id=str(point.id),
+            page=point.payload.get("page"),
+        )
+        for point in points
+    }
+
+
+def list_indexed_chunks() -> list[Chunk]:
+    client = get_client()
+    chunks = []
+    offset = None
+    while True:
+        points, offset = client.scroll(
+            collection_name=COLLECTION_NAME, limit=256, offset=offset, with_payload=True,
+        )
+        for point in points:
+            chunks.append(Chunk(
+                text=point.payload["text"],
+                source=point.payload["source"],
+                id=str(point.id),
+                page=point.payload.get("page"),
+            ))
+        if offset is None:
+            break
+    chunks.sort(key=lambda c: (c.source, c.page or 0))
+    return chunks

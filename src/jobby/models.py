@@ -54,3 +54,12 @@ class StoredRequirement:
 class ResetResult:
     requirements_reset: int
     jobs_reset: int
+
+@dataclass
+class ProgressEvent:
+    phase: str                 # "search", "details", "extract", "check", "index", ...
+    done: int
+    total: int
+    message: str = ""
+    job_id: str | None = None
+    satisfied: int | None = None

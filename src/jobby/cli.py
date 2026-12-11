@@ -1,10 +1,11 @@
 import time
+from typing import Callable
 
 from jobby.config import settings
 from jobby.matching.check import check_requirement
 from jobby.matching.extraction import extract_requirements
 from jobby.matching.score import compute_score
-from jobby.models import Job
+from jobby.models import Chunk, Job, ProgressEvent, ResetResult
 from jobby.rag.store import reset_collection, load_profile_chunks, index_chunks, count_chunks
 from jobby.sources.arbeitsagentur import search, fetch_details
 from jobby.storage.db import (
@@ -17,13 +18,22 @@ from jobby.storage.db import (
     backup_db, reset_match_results,
 )
 
+ProgressCallback = Callable[[ProgressEvent], None]
+INDEX_BATCH_SIZE = 4
 
-def fetch_new_jobs(query, location, seit, umkreis = 25) -> None:
+
+def _report(progress: ProgressCallback | None, event: ProgressEvent) -> None:
+    if progress is not None:
+        progress(event)
+
+
+def fetch_new_jobs(query, location, seit, umkreis = 25, progress: ProgressCallback | None = None) -> dict:
     init_db()
     alr_exists_count, saved_count = 0, 0
+    _report(progress, ProgressEvent("search", 0, 0, f"Suche „{query}“ in {location}"))
     jobs = search(query, location, umkreis = umkreis, published_since = seit)
     found_count = len(jobs)
-    for job in jobs:
+    for i, job in enumerate(jobs, start=1):
         if not job_exists(job.ref_nr):
             try:
                 updated_job = fetch_details(job)
@@ -35,26 +45,34 @@ def fetch_new_jobs(query, location, seit, umkreis = 25) -> None:
         else:
             alr_exists_count += 1
             print("Job already exists")
+        _report(progress, ProgressEvent("details", i, found_count, job.titel, job_id=job.ref_nr))
     print(f"Found {found_count} jobs, {alr_exists_count} of them already existed, {saved_count} of them are new")
+    return {"found": found_count, "existing": alr_exists_count, "saved": saved_count}
 
-def match_new_jobs():
+def match_new_jobs(progress: ProgressCallback | None = None) -> dict:
     jobs = get_jobs_by_status("new")
     job_count = 0
 
-    for job in jobs:
+    for job_index, job in enumerate(jobs, start=1):
         try:
+            _report(progress, ProgressEvent("job_start", job_index - 1, len(jobs), job.titel, job_id=job.ref_nr))
             if not exist_requirements(job.ref_nr):
+                _report(progress, ProgressEvent("extract", job_index - 1, len(jobs), job.titel, job_id=job.ref_nr))
                 reqs = extract_requirements(job.beschreibung)
                 save_requirements(job.ref_nr, reqs)
 
             reqs = get_requirements(job.ref_nr)
 
             new_reqs = []
-            for req in reqs:
+            for req_index, req in enumerate(reqs, start=1):
                 try:
                     new_req = check_requirement(req)
                     update_requirement(new_req)
                     new_reqs.append(new_req)
+                    _report(progress, ProgressEvent(
+                        "check", req_index, len(reqs), new_req.text,
+                        job_id=job.ref_nr, satisfied=new_req.satisfied,
+                    ))
                 except Exception as e:
                     print(e, req.id)
 
@@ -63,10 +81,36 @@ def match_new_jobs():
             update_job(job.ref_nr, "matched", score)
             print(job.titel, score)
             job_count += 1
+            _report(progress, ProgressEvent("job_done", job_index, len(jobs), job.titel, job_id=job.ref_nr))
         except Exception as e:
             print(e, "Oops")
 
     print(f"{job_count} Jobs gemacht, {len(jobs) - job_count} Fehler")
+    return {"matched": job_count, "failed": len(jobs) - job_count}
+
+def apply_cv_switch(chunks: list[Chunk], progress: ProgressCallback | None = None) -> tuple[ResetResult, int]:
+    """Non-interactive core of switch_cv: backup, reset match results, rebuild the vector index.
+    The caller is responsible for asking the user for confirmation first."""
+    if not chunks:
+        raise ValueError("Keine Chunks zum Indexieren")
+
+    _report(progress, ProgressEvent("backup", 0, len(chunks), "Datenbank wird gesichert"))
+    backup_path = backup_db()
+    print(f"Backup erstellt: {backup_path}")
+
+    _report(progress, ProgressEvent("reset", 0, len(chunks), "Match-Ergebnisse werden zurückgesetzt"))
+    result = reset_match_results()
+
+    reset_collection()
+    for start in range(0, len(chunks), INDEX_BATCH_SIZE):
+        batch = chunks[start:start + INDEX_BATCH_SIZE]
+        index_chunks(batch)
+        _report(progress, ProgressEvent("index", start + len(batch), len(chunks), batch[-1].text.split("\n")[0]))
+
+    indexed = count_chunks()
+    if indexed != len(chunks):
+        print(f"Warnung: {len(chunks)} Chunks erzeugt, aber {indexed} in Qdrant")
+    return result, indexed
 
 def switch_cv() -> None:
     # 1. Load and chunk the new CV first, so an empty/broken profile folder stops us before anything is deleted
@@ -87,19 +131,8 @@ def switch_cv() -> None:
         print("Abgebrochen, nichts wurde geändert.")
         return
 
-    # 3. Backup
-    backup_path = backup_db()
-    print(f"Backup erstellt: {backup_path}")
-
-    # 4. Reset match results (jobs and requirements stay)
-    result = reset_match_results()
-
-    # 5. Rebuild the vector index from the new CV
-    reset_collection()
-    index_chunks(chunks)
-    indexed = count_chunks()
-    if indexed != len(chunks):
-        print(f"Warnung: {len(chunks)} Chunks erzeugt, aber {indexed} in Qdrant")
+    # 3.-5. Backup, reset match results (jobs and requirements stay), rebuild the vector index
+    result, indexed = apply_cv_switch(chunks)
 
     # 6. Summary
     print(f"Chunks indexiert:       {indexed}")

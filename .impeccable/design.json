@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T00:00:00Z",
+  "title": "Design System: Jobby",
+  "extensions": {
+    "colorMeta": {
+      "signal": { "role": "primary", "displayName": "Signal Red-Orange", "canonical": "#e5361a", "tonalRamp": ["#3d0f06", "#6b1a0a", "#93230d", "#b42a0e", "#e5361a", "#ee7a64", "#f4c6ba", "#f9e2dc"] },
+      "signal-ink": { "role": "primary", "displayName": "Signal Ink", "canonical": "#b42a0e", "tonalRamp": ["#3d0f06", "#6b1a0a", "#93230d", "#b42a0e", "#e5361a", "#ee7a64", "#f4c6ba", "#f9e2dc"] },
+      "signal-wash": { "role": "primary", "displayName": "Signal Wash", "canonical": "#f9e2dc", "tonalRamp": ["#3d0f06", "#6b1a0a", "#93230d", "#b42a0e", "#e5361a", "#ee7a64", "#f4c6ba", "#f9e2dc"] },
+      "partial": { "role": "primary", "displayName": "Partial Blush", "canonical": "#f4c6ba", "tonalRamp": ["#3d0f06", "#6b1a0a", "#93230d", "#b42a0e", "#e5361a", "#ee7a64", "#f4c6ba", "#f9e2dc"] },
+      "ground": { "role": "neutral", "displayName": "Cool Ground", "canonical": "#ececea", "tonalRamp": ["#161616", "#2e2e2c", "#4b4b48", "#686865", "#8f8f8b", "#b9b9b5", "#d8d8d5", "#ececea"] },
+      "card": { "role": "neutral", "displayName": "Warm Card", "canonical": "#f7f5f2", "tonalRamp": ["#1a1917", "#34322f", "#57544f", "#7a7771", "#a19d96", "#c9c5be", "#e6e3de", "#f7f5f2"] },
+      "card-hover": { "role": "neutral", "displayName": "Card Hover", "canonical": "#fbfaf8", "tonalRamp": ["#1a1917", "#34322f", "#57544f", "#7a7771", "#a19d96", "#c9c5be", "#e6e3de", "#fbfaf8"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#161616", "tonalRamp": ["#161616", "#2e2e2c", "#4b4b48", "#686865", "#8f8f8b", "#b9b9b5", "#d8d8d5", "#ececea"] },
+      "ink-2": { "role": "neutral", "displayName": "Ink 2", "canonical": "#4b4b48", "tonalRamp": ["#161616", "#2e2e2c", "#4b4b48", "#686865", "#8f8f8b", "#b9b9b5", "#d8d8d5", "#ececea"] },
+      "ink-3": { "role": "neutral", "displayName": "Ink 3", "canonical": "#686865", "tonalRamp": ["#161616", "#2e2e2c", "#4b4b48", "#686865", "#8f8f8b", "#b9b9b5", "#d8d8d5", "#ececea"] },
+      "pending": { "role": "neutral", "displayName": "Pending Grey", "canonical": "#b9b9b5", "tonalRamp": ["#161616", "#2e2e2c", "#4b4b48", "#686865", "#8f8f8b", "#b9b9b5", "#d8d8d5", "#ececea"] },
+      "hair": { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(22, 22, 22, 0.12)" },
+      "hair-strong": { "role": "neutral", "displayName": "Strong Hairline", "canonical": "rgba(22, 22, 22, 0.24)" },
+      "wash": { "role": "neutral", "displayName": "Wash", "canonical": "rgba(22, 22, 22, 0.05)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Für dich hero headline and page heads; font-stretch 106%." },
+      "headline": { "displayName": "Headline", "purpose": "Job title on the detail page, max 22ch; font-stretch 104%." },
+      "score": { "displayName": "Score", "purpose": "Match percentage on cards (44px) and detail (clamp 3.5-4.5rem); red when the match is strong." },
+      "title": { "displayName": "Title", "purpose": "Card titles (two-line clamp); 20px for requirement groups and empty states." },
+      "body": { "displayName": "Body", "purpose": "Running text, posting text and reasons; tabular figures on." },
+      "label": { "displayName": "Label", "purpose": "Nav, tabs, buttons, captions, meta, counts; sentence case, never uppercase." }
+    },
+    "shadows": [
+      { "name": "dialog", "value": "0 24px 64px rgba(0, 0, 0, 0.18)", "purpose": "Confirmation dialog only; backdrop rgba(22, 22, 22, 0.32)." },
+      { "name": "notice", "value": "0 8px 24px rgba(0, 0, 0, 0.14)", "purpose": "Toast notices bottom-left." },
+      { "name": "card-live", "value": "inset 0 0 0 1.5px #161616", "purpose": "Stroke (not depth) on the card currently being matched." },
+      { "name": "card-focus", "value": "0 0 0 2px #161616", "purpose": "Focus ring on a card whose link holds focus." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "The one easing curve for every transition and entrance." },
+      { "name": "t-fast", "value": "140ms", "purpose": "Color, background and press-scale changes on controls." },
+      { "name": "t-mid", "value": "240ms", "purpose": "Box fill changes, task line and evidence list entrance, chevron, card arrow, notices." },
+      { "name": "t-slow", "value": "420ms", "purpose": "Card entrance (rise 10px and fade)." },
+      { "name": "card-stagger", "value": "45ms per index, index capped at 8", "purpose": "Card grid entrance stagger." },
+      { "name": "box-land", "value": "320ms, scale 0.55 to 1 with fade", "purpose": "Only where a verdict is arriving: live card, task-line feed, indexing chunk boxes." },
+      { "name": "rule-progress", "value": "600ms (running), 700ms (score), 1.4s scan (indeterminate)", "purpose": "Red segment on the black rule." },
+      { "name": "loader", "value": "960ms stepped cycle, 160ms offsets", "purpose": "Three-box loader; stepped, not eased." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "Entrances and box landings become fades; indeterminate rule becomes a breathing full-width segment; press scales, card arrow and search reveal stop moving." }
+    ],
+    "breakpoints": [
+      { "name": "two-column-grid", "value": "1040px" },
+      { "name": "single-column-heads", "value": "860px" },
+      { "name": "mobile", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action: ink fill, ground text, 2px corners.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Suche starten</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: 2px; font-family: 'Archivo Variable', 'Archivo', system-ui, sans-serif; font-size: 14px; font-weight: 550; cursor: pointer; transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary { background: #161616; color: #ececea; } .ds-btn-primary:hover { background: #000; } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid #161616; outline-offset: 2px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary action: transparent with a strong hairline.",
+      "html": "<button class=\"ds-btn-quiet\">Abbrechen</button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 1px solid rgba(22, 22, 22, 0.24); border-radius: 2px; background: transparent; color: #161616; font-family: 'Archivo Variable', 'Archivo', system-ui, sans-serif; font-size: 14px; font-weight: 550; cursor: pointer; transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-quiet:hover { background: rgba(22, 22, 22, 0.05); } .ds-btn-quiet:active { transform: scale(0.97); } .ds-btn-quiet:focus-visible { outline: 2px solid #161616; outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive confirmation only (e.g. switching CV).",
+      "html": "<button class=\"ds-btn-danger\">Lebenslauf wechseln</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 0; border-radius: 2px; background: #b42a0e; color: #fff; font-family: 'Archivo Variable', 'Archivo', system-ui, sans-serif; font-size: 14px; font-weight: 550; cursor: pointer; transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-danger:hover { background: #9c230b; } .ds-btn-danger:focus-visible { outline: 2px solid #161616; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled 40px field on white with a strong hairline.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Suchbegriff</span><input class=\"ds-input\" placeholder=\"z. B. Werkstudent Software\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: 'Archivo Variable', 'Archivo', system-ui, sans-serif; } .ds-field-label { font-size: 13px; color: #4b4b48; } .ds-input { height: 40px; padding: 0 12px; border: 1px solid rgba(22, 22, 22, 0.24); border-radius: 2px; background: #fff; color: #161616; font: inherit; font-size: 15px; transition: border-color 140ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-input:hover { border-color: #686865; } .ds-input:focus-visible { outline: 2px solid #161616; outline-offset: 0; border-color: #161616; } .ds-input::placeholder { color: #686865; }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Brand square and wordmark, text nav with signal-ink active state.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-brand-mark\"></span><span class=\"ds-brand-name\">Jobby</span></a><a class=\"ds-nav-link is-active\" href=\"#\">Für dich</a><a class=\"ds-nav-link\" href=\"#\">Gemerkt <span class=\"ds-nav-count\">4</span></a><a class=\"ds-nav-link\" href=\"#\">Dokumente</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 24px; height: 60px; padding: 0 24px; background: #ececea; border-bottom: 1px solid rgba(22, 22, 22, 0.24); font-family: 'Archivo Variable', 'Archivo', system-ui, sans-serif; } .ds-brand { display: inline-flex; align-items: center; gap: 10px; margin-right: 8px; color: #161616; text-decoration: none; } .ds-brand-mark { width: 14px; height: 14px; background: #e5361a; } .ds-brand-name { font-size: 18px; font-weight: 700; font-stretch: 104%; letter-spacing: -0.01em; } .ds-nav-link { display: inline-flex; gap: 6px; font-size: 14px; color: #161616; text-decoration: none; padding-block: 6px; transition: color 140ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-nav-link:hover { color: #4b4b48; } .ds-nav-link.is-active { color: #b42a0e; } .ds-nav-count { font-size: 12px; color: #686865; } .ds-nav-link:focus-visible { outline: 2px solid #161616; outline-offset: 2px; }"
+    },
+    {
+      "name": "Requirement Boxes",
+      "kind": "custom",
+      "refersTo": "box",
+      "description": "Signature tally: one square per judgeable requirement in four states; must group, gap, nice-to-have group.",
+      "html": "<div class=\"ds-boxes\"><span class=\"ds-group\"><span class=\"ds-box met\"></span><span class=\"ds-box met\"></span><span class=\"ds-box partial\"></span><span class=\"ds-box missed\"></span></span><span class=\"ds-group\"><span class=\"ds-box met\"></span><span class=\"ds-box pending\"></span><span class=\"ds-box pending\"></span></span></div>",
+      "css": ".ds-boxes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 16px; background: #f7f5f2; } .ds-group { display: inline-flex; gap: 4px; } .ds-box { width: 14px; height: 14px; transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-box.met { background: #161616; } .ds-box.partial { background: #f4c6ba; } .ds-box.missed { box-shadow: inset 0 0 0 1.5px #e5361a; } .ds-box.pending { box-shadow: inset 0 0 0 1.5px #b9b9b5; } .ds-boxes:hover .ds-box.met { animation: ds-land 320ms cubic-bezier(0.22, 1, 0.36, 1) both; } @keyframes ds-land { from { transform: scale(0.55); opacity: 0.2; } }"
+    },
+    {
+      "name": "Job Card",
+      "kind": "card",
+      "refersTo": "job-card",
+      "description": "Score, title, meta, requirement boxes with must caption, footer with red arrow.",
+      "html": "<article class=\"ds-card\"><p class=\"ds-score\"><span class=\"ds-score-v\">86</span><span class=\"ds-score-u\">%</span><span class=\"ds-score-l\">Match</span></p><h3 class=\"ds-card-title\">Werkstudent Softwareentwicklung</h3><p class=\"ds-card-meta\">Beispiel GmbH · Berlin</p><div class=\"ds-card-boxes\"><span class=\"ds-b met\"></span><span class=\"ds-b met\"></span><span class=\"ds-b met\"></span><span class=\"ds-b partial\"></span><span class=\"ds-b missed\"></span></div><p class=\"ds-card-cap\">3 von 4 Muss erfüllt · 1 teilweise</p><div class=\"ds-card-foot\"><span>Home-Office · heute</span><svg class=\"ds-arrow\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></div></article>",
+      "css": ".ds-card { display: flex; flex-direction: column; width: 340px; min-height: 236px; padding: 24px 24px 20px; background: #f7f5f2; border-radius: 2px; color: #161616; font-family: 'Archivo Variable', 'Archivo', system-ui, sans-serif; font-variant-numeric: tabular-nums; transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-card:hover { background: #fbfaf8; } .ds-card:focus-within { box-shadow: 0 0 0 2px #161616; } .ds-score { display: flex; align-items: baseline; margin: 0; line-height: 1; color: #e5361a; } .ds-score-v { font-size: 44px; font-weight: 700; font-stretch: 104%; letter-spacing: -0.03em; } .ds-score-u { font-size: 30px; font-weight: 700; } .ds-score-l { margin-left: 8px; font-size: 12px; color: #4b4b48; } .ds-card-title { margin: 20px 0 0; font-size: 18px; line-height: 1.25; font-weight: 650; font-stretch: 102%; letter-spacing: -0.01em; } .ds-card-meta { margin: 6px 0 0; font-size: 14px; color: #4b4b48; } .ds-card-boxes { display: flex; gap: 4px; margin-top: 20px; } .ds-b { width: 14px; height: 14px; } .ds-b.met { background: #161616; } .ds-b.partial { background: #f4c6ba; } .ds-b.missed { box-shadow: inset 0 0 0 1.5px #e5361a; } .ds-card-cap { margin: 8px 0 0; font-size: 13px; color: #4b4b48; } .ds-card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 24px; font-size: 13px; color: #4b4b48; } .ds-arrow { color: #e5361a; transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-card:hover .ds-arrow { transform: translateX(3px); }"
+    },
+    {
+      "name": "Progress Rule",
+      "kind": "custom",
+      "refersTo": "rule",
+      "description": "Black 2px rule whose red segment is task progress (or the match score on a job).",
+      "html": "<div class=\"ds-rule\"><span class=\"ds-rule-fill\"></span></div>",
+      "css": ".ds-rule { position: relative; width: 480px; height: 2px; margin: 24px 0; background: #161616; } .ds-rule-fill { position: absolute; left: 0; top: -1px; width: 100%; height: 4px; background: #e5361a; transform-origin: left center; transform: scaleX(0.42); transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-rule:hover .ds-rule-fill { transform: scaleX(0.78); }"
+    },
+    {
+      "name": "Three-Box Loader",
+      "kind": "custom",
+      "refersTo": "loader",
+      "description": "Three 6px squares filling in turn; replaces spinners.",
+      "html": "<span class=\"ds-loader\"><span></span><span></span><span></span></span>",
+      "css": ".ds-loader { display: inline-flex; gap: 3px; } .ds-loader span { width: 6px; height: 6px; box-shadow: inset 0 0 0 1.25px #b9b9b5; animation: ds-fill 960ms steps(1, end) infinite; } .ds-loader span:nth-child(2) { animation-delay: 160ms; } .ds-loader span:nth-child(3) { animation-delay: 320ms; } @keyframes ds-fill { 0%, 55% { background: #e5361a; box-shadow: inset 0 0 0 1.25px #e5361a; } 56%, 100% { background: transparent; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Tally Sheet",
+    "overview": "Jobby is a ledger, not a dashboard. Every match score is written as a large heavy number and immediately broken down into a row of small squares, one per judgeable requirement, filled in black, half-toned, outlined in red or left grey. The reader never has to trust a percentage on its own; the boxes beneath it are the proof, and the job page itself turns each box into a line with its verdict and the CV sentence behind it.\n\nThe world is quiet and printed: a cool light grey ground, warm off-white cards laid flat on it, near-black ink, hairline rules, 2px corners, no shadows on resting surfaces. One signal red-orange is reserved for the things that matter: the strongest matches, the brand square, the progress segment that runs along the black rule, and missed requirements. Archivo carries everything, pushed wide and heavy for headlines and figures, regular for the interface. The interface language is German throughout.\n\nDensity is moderate: a three-column card grid on desktop, generous top padding on page heads, tight internal rhythm inside cards. Motion is functional and sparse: cards rise in once, and a box only \"lands\" with a small scale-in when a verdict is actually arriving.",
+    "keyCharacteristics": [
+      "Scores always decompose into requirement boxes (met / partial / missed / pending).",
+      "One signal red, used for strong matches, progress, the brand mark and misses only.",
+      "Flat paper surfaces with hairline rules; elevation only for overlays (dialog, notices).",
+      "Archivo with width axis: wide (102-106%) and tight-tracked for display, normal width for UI.",
+      "A full-width black rule under page heads that doubles as the progress bar (and the score bar on a job).",
+      "2px corners everywhere; squares are the native shape."
+    ],
+    "rules": [
+      { "name": "The Two Reds Rule", "body": "`signal` is for fills, outlines of graphic marks and type at 28px and up; anything smaller that must be read in red uses `signal-ink`.", "section": "colors" },
+      { "name": "The Earned Red Rule", "body": "Red marks a strong match, progress, the brand or a miss. A middling score stays ink; red is never decoration.", "section": "colors" },
+      { "name": "The Stretch Rule", "body": "Width is the display lever: headings and figures widen to 102-106% and track negative; UI text stays at default width and tracking.", "section": "typography" },
+      { "name": "The Weight Ladder Rule", "body": "Hierarchy steps by weight (400 / 520 / 550 / 600 / 650 / 700) as much as size; the variable axis is used for intermediate weights rather than adding colors.", "section": "typography" },
+      { "name": "The Flat Paper Rule", "body": "Cards, panels and quotes never cast shadows; hover lightens the paper, focus draws an ink ring. Only overlays float.", "section": "elevation" },
+      { "name": "The Square Rule", "body": "If a status needs a mark, it is a square in one of the four box states, not a dot, ring or pill.", "section": "shapes" }
+    ],
+    "dos": [
+      "**Do** show a score only together with its requirement boxes or a path to them.",
+      "**Do** use the four box states (met / partial / missed / pending) for any requirement-level status, at 10, 14 or 18px.",
+      "**Do** use `signal` for fills and figures, `signal-ink` for small red text and thin borders.",
+      "**Do** put progress on the black rule's red segment rather than adding a separate progress bar.",
+      "**Do** use the three-box loader for waiting states.",
+      "**Do** keep motion on the one ease curve `cubic-bezier(0.22, 1, 0.36, 1)` and the fast / mid / slow durations (140 / 240 / 420ms).",
+      "**Do** animate a box landing only where a verdict is arriving live.",
+      "**Do** cap entrance staggers at 8 items (45ms steps).",
+      "**Do** keep state and feedback under reduced motion but drop travel: entrances and box landings become fades, the indeterminate rule becomes a breathing full-width segment, press scales and the expanding search panel stop moving.",
+      "**Do** write interface copy in German, sentence case."
+    ],
+    "donts": [
+      "**Don't** reduce a match to a single percentage badge or ring with nothing behind it.",
+      "**Don't** put shadows on cards, panels or quotes; only the dialog and notices float.",
+      "**Don't** use corner radii other than 2px, or round the requirement boxes.",
+      "**Don't** turn red for middling scores or decoration.",
+      "**Don't** use tag chips, logo tiles or spinners on job cards.",
+      "**Don't** set UI labels in uppercase or with wide letter-spacing."
+    ]
+  }
+}

@@ -83,7 +83,8 @@ Jobby/
 ├── src/jobby/
 │   ├── config.py          # settings from .env (provider, models, paths)
 │   ├── models.py          # dataclasses: Job, Document, Chunk, StoredRequirement, ...
-│   ├── cli.py             # pipelines: fetch_new_jobs, match_new_jobs
+│   ├── cli.py             # pipelines: fetch_new_jobs, match_new_jobs, switch_cv
+│   ├── api.py             # FastAPI server for the web frontend
 │   ├── sources/
 │   │   └── arbeitsagentur.py   # API client: search, details, mapping
 │   ├── storage/
@@ -101,6 +102,7 @@ Jobby/
 │       ├── extraction.py  # extract_requirements
 │       ├── check.py       # check_requirement (+ quote verification)
 │       └── score.py       # compute_score
+├── frontend/              # web UI (React, TypeScript, Vite)
 ├── evals/                 # labeling export, evaluation, experiments, results
 ├── tests/
 ├── profile/               # own CV and documents (not committed)
@@ -137,13 +139,34 @@ PROFILE_DIR=profile
 Put your CV (PDF, TXT or MD) into `profile/`.
  
 ## Usage
- 
+
+### Web app
+
 ```bash
-# 1. index your CV into Qdrant
-python src/jobby/rag/store.py
- 
-# 2. fetch new jobs and match them (search terms are set in cli.py)
-python -m jobby.cli
+# terminal 1: API (port 8000)
+uvicorn jobby.api:app --port 8000
+
+# terminal 2: frontend (http://localhost:5173), first time: npm install
+cd frontend
+npm run dev
+```
+
+In the browser:
+
+- **Dokumente**: upload your CV. Switching the CV asks for confirmation, backs up `data/jobby.db` to `data/backups/`, moves the old file to `data/cv_archive/`, resets all match results and re-indexes the new CV.
+- **Für dich**: start a job search (the search summary at the right of the filter bar), then "Jetzt abgleichen". Progress shows live: the rule under the headline fills up and each requirement box fills in as the LLM judges it.
+- Open a job to see every requirement with its verdict, the reason and the CV sections used as evidence. Bookmark jobs to collect them under **Gemerkt**.
+
+For a single server, build the frontend once (`cd frontend && npm run build`); `uvicorn jobby.api:app` then also serves the UI at http://localhost:8000.
+
+Qdrant runs in local mode and locks `data/qdrant`, so stop the API before running the Python functions below in another process.
+
+### Python
+
+```bash
+python -c "from jobby.cli import fetch_new_jobs; fetch_new_jobs('AI Engineer', 'Stuttgart', 30, 25)"
+python -c "from jobby.cli import match_new_jobs; match_new_jobs()"
+python -c "from jobby.cli import switch_cv; switch_cv()"   # after replacing the file in profile/
 ```
  
 Matching runs fully on the local machine. On a CPU-only laptop, one job with about ten requirements takes roughly one to two minutes.
