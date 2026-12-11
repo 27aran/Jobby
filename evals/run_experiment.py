@@ -3,11 +3,16 @@ import time
 from pathlib import Path
 
 from evaluate import compute_metrics, create_true_pred_lists, load_labels
+from jobby.generation.prompting import build_confirm_prompt_v3
 from jobby.matching.check import check_requirement_v2
 from jobby.models import StoredRequirement
 from jobby.storage.db import _connect
 
 RESULTS_FILE = Path(__file__).parent / "results_v2.json"
+
+VERSION = "v3"
+BUILD_PROMPT = build_confirm_prompt_v3
+RESULTS_FILE = Path(__file__).parent / f"results_{VERSION}.json"
 
 
 def load_requirement(req_id: int) -> StoredRequirement:
@@ -21,11 +26,11 @@ def load_requirement(req_id: int) -> StoredRequirement:
     return StoredRequirement(id=req_id, job_id=job_id, text=text, category=category, importance=importance)
 
 
-def run_v2(labels: list[dict]) -> tuple[list[int], list[int], list[dict]]:
+def run_variant(labels: list[dict]) -> tuple[list[int], list[int], list[dict]]:
     y_true, y_pred, details = [], [], []
     for i, label in enumerate(labels, start=1):
         req = load_requirement(label["req_id"])
-        checked = check_requirement_v2(req)
+        checked = check_requirement_v2(req, build_prompt=BUILD_PROMPT)
 
         y_true.append(label["urteil"])
         y_pred.append(checked.satisfied)
@@ -55,12 +60,12 @@ if __name__ == "__main__":
     baseline = compute_metrics(y_true_base, y_pred_base)
 
     start = time.time()
-    y_true, y_pred, details = run_v2(labels)
+    y_true, y_pred, details = run_variant(labels)
     duration = time.time() - start
 
-    v2 = compute_metrics(y_true, y_pred)
-    print_comparison(baseline, v2)
-    print(f"\nDauer v2: {duration / 60:.1f} Minuten für {len(labels)} Anforderungen")
+    variant = compute_metrics(y_true, y_pred)
+    print_comparison(baseline, variant)
+    print(f"\nDauer {VERSION}: {duration / 60:.1f} Minuten für {len(labels)} Anforderungen")
 
     with open(RESULTS_FILE, "w", encoding="utf-8") as f:
         json.dump(details, f, ensure_ascii=False, indent=2)

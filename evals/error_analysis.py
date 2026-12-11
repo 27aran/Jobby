@@ -43,14 +43,3 @@ if __name__ == "__main__":
     for d in flagged:
         print(f"du: {d['du']} | v2: {d['modell']} | {d['text'][:60]}")
 
-
-
-
-"""
-if __name__ == "__main__":
-    cases = find_lenient_cases(load_labels())
-    print(f"{len(cases)} zu großzügige Urteile\n")
-    for c in cases:
-        print(f"[#{c['req_id']} | du: {c['du']} | Modell: {c['modell']}] {c['text']}")
-        print(f"   Begründung: {c['grund']}")
-        print()"""

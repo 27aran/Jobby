@@ -63,7 +63,7 @@ def _quote_in_chunk(part: PartCheck, matches: list[ProfileMatch]) -> bool:
         return False
     return _normalize(part.quote) in _normalize(matches[part.chunk - 1].text)
 
-def check_requirement_v2(req: StoredRequirement) -> StoredRequirement:
+def check_requirement_v2(req: StoredRequirement, build_prompt=build_confirm_prompt_v2) -> StoredRequirement:
     if req.category == "soft_skill":
         return req
 
@@ -73,7 +73,7 @@ def check_requirement_v2(req: StoredRequirement) -> StoredRequirement:
 
     response = chat(
         model=settings.llm_model,
-        messages=[{"role": "user", "content": build_confirm_prompt_v2(req.text, matches)}],
+        messages=[{"role": "user", "content": build_prompt(req.text, matches)}],
         format=MatchResultV2.model_json_schema(),
         think=False,
         options={"temperature": 0},
