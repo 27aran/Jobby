@@ -1,6 +1,7 @@
 # Eigene Daten – niemals committen
 data/
 profile/
+.impeccable
 .env
 
 # Python

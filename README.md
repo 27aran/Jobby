@@ -7,6 +7,9 @@ Everything runs **locally**: embeddings, vector search and the LLM (via Ollama).
 > 🚧 Work in progress – a learning and portfolio project.
  
 ---
+
+![Main page of Jobby](/assets/Screenshot.png)
+
  
 ## What it does
  
