@@ -184,8 +184,7 @@ Matching runs fully on the local machine. On a CPU-only laptop, one job with abo
 ## Design decisions
  
 - **Local first.** CV data is personal data. Embeddings, vector search and the LLM all run locally, so nothing is sent to a third party by default.
-- **Provider-agnostic LLM layer.** `generate()` / `generate_structured()` hide whether Ollama or OpenRouter is used; the provider is a config setting.
-- **Structured output instead of free text.** Every LLM call returns JSON that is validated against a Pydantic schema. Fields without defaults are required, so the model cannot silently omit them.
+- **Local LLM via Ollama.** Extraction and matching call Ollama with a Pydantic JSON schema as `format`; an OpenRouter client in `llm.py` is experimental and not yet wired into the pipeline.- **Structured output instead of free text.** Every LLM call returns JSON that is validated against a Pydantic schema. Fields without defaults are required, so the model cannot silently omit them.
 - **Temperature 0.** Requirement extraction must be reproducible; at higher temperatures the same posting produced different requirements.
 - **Query vs. document embeddings.** Requirements are embedded as queries, CV chunks as documents.
 - **Chunking by CV structure.** Chunks follow section headings and individual positions/projects; each chunk is prefixed with its section heading for context. Deterministic chunk IDs (UUIDv5 of source + text) make re-indexing idempotent.
