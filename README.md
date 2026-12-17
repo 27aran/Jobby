@@ -23,7 +23,8 @@ Everything runs **locally**: embeddings, vector search and the LLM (via Ollama).
 5. **Score each job** (weighted: must-have requirements count more than nice-to-haves, soft skills are excluded) and list jobs sorted by fit.
 6. **Evaluate** the matching against a manually labeled dataset.
 7. **Web app** (FastAPI + React): ranked job list, requirement-level verdicts with the CV sections used as evidence, bookmarks, and buttons to search, match and switch the CV, with live progress for every long-running step.
-8. **Switch the CV**: only one CV is active at a time. Switching backs up the database, resets all match results (jobs and extracted requirements are kept, so extraction does not run again) and re-indexes the new CV.
+8. **Switch the CV**: only one CV is active at a time, and a new CV is treated as a new person. Switching backs up the database, deletes all jobs (with their requirements, scores and bookmarks), empties the vector index and indexes the new CV.
+9. **One search, one list**: a new search replaces the job list. Jobs from earlier searches are removed after the new search succeeded; bookmarked jobs stay.
  
 Writing cover letters is intentionally **out of scope**: the system finds and assesses jobs, the application itself is written by the user.
  
@@ -160,8 +161,8 @@ npm run dev
 
 In the browser:
 
-- **Dokumente**: upload your CV. Switching the CV asks for confirmation, backs up `data/jobby.db` to `data/backups/`, moves the old file to `data/cv_archive/`, resets all match results and re-indexes the new CV.
-- **Für dich**: start a job search (the search summary at the right of the filter bar), then "Jetzt abgleichen". Progress shows live: the rule under the headline fills up and each requirement box fills in as the LLM judges it.
+- **Dokumente**: upload your CV. Switching the CV asks for confirmation, backs up `data/jobby.db` to `data/backups/`, moves the old file to `data/cv_archive/`, deletes all jobs and re-indexes the new CV. Afterwards, start a new search for that CV.
+- **Für dich**: start a job search (the search summary at the right of the filter bar; it replaces the current list, bookmarks stay), then "Jetzt abgleichen". Progress shows live: the rule under the headline fills up and each requirement box fills in as the LLM judges it.
 - Open a job to see every requirement with its verdict, the reason and the CV sections used as evidence. Bookmark jobs to collect them under **Gemerkt**.
 
 For a single server, build the frontend once (`cd frontend && npm run build`); `uvicorn jobby.api:app` then also serves the UI at http://localhost:8000.
@@ -192,7 +193,8 @@ Matching runs fully on the local machine. On a CPU-only laptop, one job with abo
 - **Don't trust, verify.** The LLM must return a verbatim quote for every claim. The code checks that the quote really appears in the referenced chunk; otherwise the claim is discarded.
 - **Weighted score.** Must-have requirements weigh 3, nice-to-haves 2. Soft skills are not scored because they can hardly be proven from a CV.
 - **Fail loudly.** API errors raise exceptions instead of returning empty results; database inserts only ignore duplicate keys (`ON CONFLICT DO NOTHING`), not other constraint violations.
-- **Safe CV switch.** Switching the CV deletes all match results, so it always asks for confirmation (terminal prompt in `switch_cv()`, a dialog in the web app), makes a timestamped backup of the database first, and checks `rowcount` on the reset. The new file is read and chunked before anything is changed, so an unreadable file aborts without side effects.
+- **Safe CV switch.** Switching the CV deletes all jobs, so it always asks for confirmation (terminal prompt in `switch_cv()`, a dialog in the web app), makes a timestamped backup of the database first and deletes jobs and requirements in one transaction. The new file is read and chunked before anything is changed, so an unreadable file aborts without side effects.
+- **Empty the index point by point.** Qdrant's `delete_collection` in local mode removes the folder with `ignore_errors=True`; on Windows the still-open `storage.sqlite` survives, and a re-created collection silently loads the old CV's chunks again. `reset_collection()` therefore deletes all points and checks that the count is 0, and the switch fails if the index does not hold exactly the new CV's chunks.
 - **Every score is explainable in the UI.** Each job card shows one box per requirement (fully / partially / not satisfied), so the percentage always breaks down into the verdicts behind it; the detail page shows the reason and the CV sections used as evidence. Long-running steps (search, matching, indexing) report progress through a callback in `cli.py`, which the API exposes and the UI polls.
  
 ---
@@ -219,7 +221,7 @@ The matching was evaluated on **69 requirements** randomly sampled (seed 42) fro
  
 Detailed results, confusion matrices and labeling guidelines are in [`evals/`](evals/).
 
-The baseline judgments are frozen in `evals/results_baseline.json` (`python evals/export_baseline.py`, refuses to overwrite without `--force`), so `evaluate.py` keeps working after a CV switch resets the database. Note that the manual labels refer to the CV they were made against; new prompt experiments (`run_experiment.py`) are only comparable while that CV is indexed.
+The baseline judgments are frozen in `evals/results_baseline.json` (`python evals/export_baseline.py`, refuses to overwrite without `--force`), so `evaluate.py` keeps working after a CV switch or a new search has removed the jobs. Note that the manual labels refer to the CV they were made against; new prompt experiments (`run_experiment.py`) are only comparable while that CV is indexed.
  
 ---
  

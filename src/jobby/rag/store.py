@@ -23,12 +23,28 @@ def get_client():
         _create_collection(client)
     return client
 
-# Deletes all profile chunks by dropping and recreating the collection
+# Deletes all profile chunks.
+# Not via delete_collection: in local mode on Windows it removes the folder with
+# shutil.rmtree(ignore_errors=True) while storage.sqlite is still open, so the delete fails
+# silently and a re-created collection loads the old points again.
 def reset_collection():
     client = get_client()
-    if client.collection_exists(COLLECTION_NAME):
-        client.delete_collection(COLLECTION_NAME)
-    _create_collection(client)
+    if not client.collection_exists(COLLECTION_NAME):
+        _create_collection(client)
+        return
+
+    while True:
+        points, _ = client.scroll(collection_name=COLLECTION_NAME, limit=256, with_payload=False)
+        if not points:
+            break
+        client.delete(
+            collection_name=COLLECTION_NAME,
+            points_selector=models.PointIdsList(points=[point.id for point in points]),
+        )
+
+    remaining = client.count(COLLECTION_NAME).count
+    if remaining != 0:
+        raise RuntimeError(f"Vektordatenbank konnte nicht geleert werden: {remaining} Chunks übrig")
 
 def load_profile_chunks() -> list[Chunk]:
     chunks = []

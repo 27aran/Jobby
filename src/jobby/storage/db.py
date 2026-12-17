@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from jobby.config import settings
-from jobby.models import StoredRequirement, Job, ResetResult
+from jobby.models import StoredRequirement, Job, ResetResult, DeleteResult
 
 def _connect():
     settings.db_path.parent.mkdir(parents=True, exist_ok=True)  # data/ anlegen, falls er fehlt
@@ -239,6 +239,44 @@ def get_sorted_jobs():
     mini_table = conn.execute("SELECT match_score, titel, unternehmen, id FROM Jobs WHERE match_score IS NOT NULL ORDER BY match_score DESC").fetchall()
     conn.close()
     return mini_table
+
+def _delete_jobs(where: str, params: tuple = ()) -> DeleteResult:
+    """Deletes the matching jobs and their requirements in one transaction."""
+    conn = _connect()
+    try:
+        req_cursor = conn.execute(
+            f"DELETE FROM requirements WHERE job_id IN (SELECT id FROM Jobs WHERE {where})", params
+        )
+        job_cursor = conn.execute(f"DELETE FROM Jobs WHERE {where}", params)
+        result = DeleteResult(jobs_deleted=job_cursor.rowcount, requirements_deleted=req_cursor.rowcount)
+
+        orphans = conn.execute(
+            "SELECT COUNT(*) FROM requirements WHERE job_id NOT IN (SELECT id FROM Jobs)"
+        ).fetchone()[0]
+        if orphans != 0:
+            raise RuntimeError(f"{orphans} Anforderungen ohne Stelle nach dem Löschen")
+
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+    return result
+
+
+# CV switch: a new CV is a new person, so every job, requirement and bookmark goes
+def delete_all_jobs() -> DeleteResult:
+    return _delete_jobs("1 = 1")
+
+
+# New search: the list is replaced by the jobs of this search; bookmarked jobs stay
+def delete_jobs_not_in(keep_ids: list[str]) -> DeleteResult:
+    if not keep_ids:
+        return _delete_jobs("saved = 0")
+    placeholders = ", ".join("?" for _ in keep_ids)
+    return _delete_jobs(f"saved = 0 AND id NOT IN ({placeholders})", tuple(keep_ids))
+
 
 # ---------- Read models for the web frontend ----------
 

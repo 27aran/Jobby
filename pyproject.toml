@@ -5,10 +5,9 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "jobby"
 version = "0.1.0"
-description = "RAG-powered job application assistant"
+description = "Local RAG job matcher with evidence-backed requirement checks"
 requires-python = ">=3.11"
 dependencies = [
-    "anthropic>=0.40",
     "requests>=2.31",
     "python-dotenv>=1.0",
     "sentence-transformers>=3.0",
@@ -17,10 +16,10 @@ dependencies = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.30",
     "python-multipart>=0.0.9",
+    "ollama",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "ipykernel"]
-
+dev = ["pytest>=8.0", "ipykernel", "scikit-learn"]
 [tool.setuptools.packages.find]
 where = ["src"]

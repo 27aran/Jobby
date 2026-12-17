@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Search } from "lucide-react";
 import { useApp } from "../lib/appState";
 import type { JobSummary, Task } from "../lib/api";
@@ -47,7 +47,9 @@ function Headline({ jobs, hasCv, task }: { jobs: JobSummary[]; hasCv: boolean; t
 export function ForYou() {
   const { jobs, state, task, running, startMatch } = useApp();
   const [filter, setFilter] = useState<Filter>("all");
-  const [searchOpen, setSearchOpen] = useState(false);
+  // Dokumente sends the user here with the search open after a CV switch
+  const openSearch = (useLocation().state as { openSearch?: boolean } | null)?.openSearch === true;
+  const [searchOpen, setSearchOpen] = useState(openSearch);
   const [search, setSearch] = useState(loadSearch);
 
   const hasCv = (state?.cv.files.length ?? 0) > 0;

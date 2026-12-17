@@ -290,8 +290,8 @@ async def upload_cv(file: UploadFile = File(...), confirm: bool = Form(False)) -
         return {
             "file": name,
             "chunks_indexed": indexed,
-            "requirements_reset": result.requirements_reset,
-            "jobs_reset": result.jobs_reset,
+            "requirements_deleted": result.requirements_deleted,
+            "jobs_deleted": result.jobs_deleted,
             "archived_to": str(archive) if old_files else None,
         }
 

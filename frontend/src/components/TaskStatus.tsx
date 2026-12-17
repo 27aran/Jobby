@@ -29,7 +29,7 @@ function phaseText(task: Task): string {
     case "backup":
       return "Datenbank wird gesichert";
     case "reset":
-      return "Alte Match-Ergebnisse werden zurückgesetzt";
+      return "Stellen des bisherigen Lebenslaufs werden gelöscht";
     case "index":
       return `Abschnitt ${task.done} von ${task.total} wird eingebettet`;
     default:

@@ -103,7 +103,7 @@ export function SearchPanel({
           </div>
         </form>
         <p className="search__note">
-          Quelle: Jobsuche der Bundesagentur für Arbeit. Bereits gespeicherte Stellen werden übersprungen, neue Stellen danach abgeglichen.
+          Quelle: Jobsuche der Bundesagentur für Arbeit. Die Suche ersetzt die aktuelle Liste, gemerkte Stellen bleiben erhalten.
         </p>
       </div>
     </div>

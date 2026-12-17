@@ -33,13 +33,14 @@ const POLL_IDLE_MS = 20000;
 function describeResult(task: Task): string {
   const r = task.result ?? {};
   if (task.kind === "search") {
-    return `Suche fertig: ${r.found ?? 0} gefunden, ${r.saved ?? 0} neu gespeichert`;
+    const removed = Number(r.removed ?? 0);
+    return `Suche fertig: ${r.found ?? 0} gefunden, ${r.saved ?? 0} neu${removed ? `, ${removed} aus früheren Suchen entfernt` : ""}`;
   }
   if (task.kind === "match") {
     const failed = Number(r.failed ?? 0);
     return `Abgleich fertig: ${r.matched ?? 0} Stellen bewertet${failed ? `, ${failed} mit Fehler` : ""}`;
   }
-  return `Lebenslauf aktiv: ${r.chunks_indexed ?? 0} Abschnitte indexiert, ${r.jobs_reset ?? 0} Stellen zurückgesetzt`;
+  return `Lebenslauf aktiv: ${r.chunks_indexed ?? 0} Abschnitte indexiert, ${r.jobs_deleted ?? 0} alte Stellen gelöscht`;
 }
 
 export function AppStateProvider({ children }: { children: ReactNode }) {

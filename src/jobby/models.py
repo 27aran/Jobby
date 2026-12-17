@@ -56,6 +56,11 @@ class ResetResult:
     jobs_reset: int
 
 @dataclass
+class DeleteResult:
+    jobs_deleted: int
+    requirements_deleted: int
+
+@dataclass
 class ProgressEvent:
     phase: str                 # "search", "details", "extract", "check", "index", ...
     done: int

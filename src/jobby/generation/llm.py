@@ -48,26 +48,4 @@ def _generate_with_openrouter(prompt: str) -> str:
     )
     response.raise_for_status()
     response = response.json()
-    return response['choices'][0]['messages']['content']
-
-tutor_chunk = """Erfahrung & Projekte
-Tutor Datenstrukturen und Algorithmen April 2026 – vsl. Juli 2026
-Universität Stuttgart Stuttgart
-• Leitung wöchentlicher Übungsgruppen und Betreuung von Studierenden
-• Korrektur von Übungsblättern und Vermittlung technischer Inhalte"""
-
-porsche_chunk = """Erfahrung & Projekte
-Praktikum Data Scientist Januar 2026 – April 2026
-Porsche AG, Abteilung Qualität (EES4) Stuttgart
-• Unterstützung in der Datenanalyse von Felddaten batterieelektrischer Fahrzeuge
-• Mitarbeit in F&E-Projekten, insbesondere Predictive Maintenance und Batterielebensdauerprognose
-• Einarbeitung in die Unsicherheitsquantifizierung im ML und Aufbau eines strukturierten Methodenbaukastens
-• Implementierung und Anwendung konkreter Algorithmen, z. B. Kalibrierungsverfahren, Conformal Prediction und Bayessche Neuronale Netze (BNN)"""
-
-def check(requirement: str, chunk: str) -> str:
-    prompt = (
-        "Antworte nur mit Ja oder Nein.\n"
-        f"Belegt der folgende Lebenslauf-Abschnitt die Anforderung '{requirement}'?\n\n"
-        f"Abschnitt:\n{chunk}"
-    )
-    return generate(prompt)
+    return response['choices'][0]['message']['content']

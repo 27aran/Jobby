@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import type { DragEvent } from "react";
 import { Check, FileText, Upload } from "lucide-react";
 import { api, ApiError } from "../lib/api";
@@ -13,7 +14,7 @@ const MAX_BYTES = 10 * 1024 * 1024;
 
 const STEPS: { phase: string; label: string }[] = [
   { phase: "backup", label: "Datenbank sichern" },
-  { phase: "reset", label: "Match-Ergebnisse zurücksetzen" },
+  { phase: "reset", label: "Alte Stellen löschen" },
   { phase: "index", label: "Abschnitte einbetten" },
 ];
 
@@ -59,7 +60,8 @@ function SwitchProgress({ task }: { task: Task }) {
 }
 
 export function Documents() {
-  const { state, task, running, uploadCv, startMatch } = useApp();
+  const { state, task, running, uploadCv } = useApp();
+  const navigate = useNavigate();
   const [cv, setCv] = useState<CvInfo | null>(null);
   const [cvError, setCvError] = useState<string | null>(null);
   const [pending, setPending] = useState<File | null>(null);
@@ -190,11 +192,10 @@ export function Documents() {
               {cvTask.status === "done" && (
                 <div className="callout callout--flat">
                   <span>
-                    {String(cvTask.result?.file ?? "Lebenslauf")} ist aktiv.{" "}
-                    {plural(Number(cvTask.result?.jobs_reset ?? 0), "Stelle wartet", "Stellen warten")} auf den neuen Abgleich.
+                    {String(cvTask.result?.file ?? "Lebenslauf")} ist aktiv. Starte jetzt eine Suche für diesen Lebenslauf.
                   </span>
-                  <button className="btn btn--primary btn--sm" disabled={running} onClick={() => void startMatch().catch(() => undefined)}>
-                    Jetzt abgleichen
+                  <button className="btn btn--primary btn--sm" disabled={running} onClick={() => navigate("/", { state: { openSearch: true } })}>
+                    Stellen suchen
                   </button>
                 </div>
               )}
@@ -234,7 +235,7 @@ export function Documents() {
       <ConfirmDialog
         open={pending !== null}
         title="Lebenslauf wechseln?"
-        confirmLabel="Wechseln und Ergebnisse löschen"
+        confirmLabel="Wechseln und Stellen löschen"
         onCancel={() => setPending(null)}
         onConfirm={() => void confirm()}
       >
@@ -242,9 +243,9 @@ export function Documents() {
           <strong>{pending?.name}</strong> ersetzt {active ? <strong>{active.name}</strong> : "den bisherigen Lebenslauf"}.
         </p>
         <p>
-          Dabei werden alle Match-Ergebnisse gelöscht
-          {counts ? ` (${counts.requirements_judged} Bewertungen, ${counts.jobs_matched} Scores)` : ""}. Stellen und
-          extrahierte Anforderungen bleiben erhalten. Vorher wird die Datenbank gesichert, die alte Datei wird archiviert.
+          Ein neuer Lebenslauf ist eine neue Person: Alle Stellen
+          {counts ? ` (${counts.jobs_total})` : ""} werden gelöscht, mit Anforderungen, Scores und Lesezeichen. Danach
+          startest du eine neue Suche. Vorher wird die Datenbank gesichert, die alte Datei wird archiviert.
         </p>
       </ConfirmDialog>
     </div>
